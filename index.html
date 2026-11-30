@@ -73,10 +73,9 @@
     @keyframes eqBar{0%,100%{transform:scaleY(0.3);}50%{transform:scaleY(1);}}
     @keyframes fadeInUp{from{opacity:0;transform:translateY(28px) scale(0.96);}to{opacity:1;transform:translateY(0) scale(1);}}
     @keyframes popIn{0%{opacity:0;transform:scale(0.4);}70%{transform:scale(1.08);}100%{opacity:1;transform:scale(1);}}
-    @keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
     @keyframes bounceIdle{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
     @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8) rotate(0deg);}50%{opacity:1;transform:scale(1.3) rotate(20deg);}}
-    @keyframes pulseGlow{0%,100%{box-shadow:0 0 10px rgba(255,133,161,.30);}50%{box-shadow:0 0 28px rgba(255,133,161,.65);}}
+    @keyframes pulseGlow{0%,100%{opacity:.88;}50%{opacity:1;}}
     @keyframes cloudFloat{0%{transform:translateX(-120px);opacity:0;}5%{opacity:.6;}95%{opacity:.5;}100%{transform:translateX(calc(100vw + 120px));opacity:0;}}
     @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-10px) rotate(1deg);}}
     @keyframes mascotTyping{0%,100%{transform:translateY(0) rotate(0deg);}30%{transform:translateY(-4px) rotate(-3deg);}60%{transform:translateY(2px) rotate(3deg);}}
@@ -144,12 +143,12 @@
       50%    {transform:translateY(-8px) rotate(1deg);}
     }
 
-    /* Candle flame sway */
+    /* Candle flame sway (100% GPU transform + opacity) */
     @keyframes flameSway{
-      0%,100%{transform:rotate(-6deg) scaleY(1);     filter:drop-shadow(0 0 6px rgba(255,220,80,.7));}
-      25%    {transform:rotate(4deg)  scaleY(1.12);  filter:drop-shadow(0 0 10px rgba(255,220,80,.9));}
-      50%    {transform:rotate(-3deg) scaleY(.92);    filter:drop-shadow(0 0 8px rgba(255,200,60,.8));}
-      75%    {transform:rotate(6deg)  scaleY(1.08);  filter:drop-shadow(0 0 12px rgba(255,220,80,.85));}
+      0%,100%{transform:rotate(-6deg) scaleY(1);   opacity:.92;}
+      25%    {transform:rotate(4deg)  scaleY(1.12);opacity:1;}
+      50%    {transform:rotate(-3deg) scaleY(.92); opacity:.90;}
+      75%    {transform:rotate(6deg)  scaleY(1.08);opacity:.98;}
     }
 
     /* Smoke puff */
@@ -202,7 +201,7 @@
     /* ════════════════════════════════════════════════════
        7. MUSIC PLAYER
     ════════════════════════════════════════════════════ */
-    #music-player{position:fixed;top:52px;right:16px;z-index:var(--z-player);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.72);border:2px solid rgba(255,255,255,.90);border-radius:var(--radius-full);padding:7px 14px 7px 7px;box-shadow:0 4px 20px rgba(255,133,161,.22),0 1px 6px rgba(255,133,161,.14),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(20px);transition:transform var(--duration-fast) var(--spring), top .4s var(--ease-out);cursor:pointer;user-select:none;animation:fadeInUp .6s var(--spring) 1.2s both;}
+    #music-player{position:fixed;top:52px;right:16px;z-index:var(--z-player);display:flex;align-items:center;gap:10px;background:rgba(255,253,249,.76);border:2px solid rgba(255,253,249,.92);border-radius:var(--radius-full);padding:7px 14px 7px 7px;box-shadow:0 4px 20px rgba(255,158,187,.22),0 1px 6px rgba(255,214,165,.16),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(20px);transition:transform var(--duration-fast) var(--spring), top .4s var(--ease-out);cursor:pointer;user-select:none;touch-action:manipulation;animation:fadeInUp .6s var(--spring) 1.2s both;}
     body:not(.lock-active) #music-player{top:16px;}
     #music-player:hover{transform:scale(1.06) translateY(-2px);}
     #player-disc{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--color-strawberry) 0%,var(--color-lavender) 60%,var(--color-peach) 100%);display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(255,133,161,.40),inset 0 1px 0 rgba(255,255,255,.50);}
@@ -218,7 +217,7 @@
     .eq-bar:nth-child(4){height:7px; animation:eqBar .7s ease-in-out .21s infinite;}
     .eq-bar:nth-child(5){height:10px;animation:eqBar .7s ease-in-out .035s infinite;}
     #player-eq.paused .eq-bar{animation-play-state:paused;transform:scaleY(0.3) !important;}
-    #player-btn{width:28px;height:28px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--color-strawberry),var(--color-strawberry-dark));color:white;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 2px 8px rgba(255,133,161,.45);transition:transform var(--duration-fast) var(--spring);animation:pulseGlow 2s ease-in-out infinite;}
+    #player-btn{width:28px;height:28px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--color-sunset-rose),var(--color-strawberry-dark));color:white;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;touch-action:manipulation;box-shadow:0 2px 10px rgba(255,158,187,.45);transition:transform var(--duration-fast) var(--spring);animation:pulseGlow 2s ease-in-out infinite;}
     #player-btn:hover{transform:scale(1.18);}
     #player-btn:active{transform:scale(0.92);}
 
@@ -429,8 +428,8 @@
       z-index:2; position:relative;
     }
     #cake-wrap{
-      position:relative; cursor:pointer;
-      filter:drop-shadow(0 12px 28px rgba(255,133,161,.25));
+      position:relative; cursor:pointer; touch-action:manipulation;
+      filter:drop-shadow(0 12px 28px rgba(255,158,187,.25));
       transition:transform .3s var(--spring), filter .3s;
     }
     #cake-wrap:hover{transform:scale(1.04) translateY(-4px);}
@@ -440,7 +439,9 @@
     /* Flame group */
     .candle-flame-group{
       transform-origin:bottom center;
+      filter:drop-shadow(0 0 8px rgba(255,214,130,.75));
       animation:flameSway 1.2s ease-in-out infinite;
+      will-change:transform,opacity;
     }
     .candle-flame-group:nth-child(2){animation-delay:.25s;}
     .candle-flame-group:nth-child(3){animation-delay:.12s;}
@@ -974,6 +975,7 @@
       width:min(340px,88vw); height:216px;
       transform-style:preserve-3d;
       cursor:pointer; user-select:none;
+      touch-action:manipulation;
       -webkit-tap-highlight-color:transparent;
       transition:transform .55s var(--spring), opacity .45s var(--ease-out);
       will-change:transform,opacity;
@@ -2167,7 +2169,12 @@
 <script>
 "use strict";
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ★  CONFIG BLOCK — Edit semua data pribadi di sini ★
+   ★  CONFIG BLOCK — PANDUAN EDIT DATA PRIBADI  ★
+   Semua teks, PIN, musik, 5 foto & interaksi bisa diubah di sini:
+   1. fullName / nickname / birthdate / pin -> Identitas & PIN ("231004")
+   2. bgm / audioSrc -> Audio latar (isi "bgm.mp3" atau nama file MP3 lain)
+   3. photos -> 5 foto (bisa pakai "selma-1.jpg" s/d "selma-5.jpg")
+   4. gratitude / letter / wishes / coupons / smileMessages -> Konten ucapan
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 const CONFIG = {
   /* ── Identitas, Keamanan & Audio Latar ──────────────────
@@ -2368,6 +2375,7 @@ const TIMERS = {
   bgmRamp     : null,
   toastHide   : null,
   toastRm     : null,
+  mascotBubble: null,
   mascotTyping: null,
   pinCheck    : null,
   pinErr      : null,
@@ -2641,11 +2649,10 @@ function mascotSetState(state){
 
 /* Mascot idle bubbles */
 const bubbleMessages=["Hehe, siapa itu? 🤭","PIN-nya apa ya? 🤔","Mau masuk? 🔐","Aku tunggu ya~ 💕","Kamu cantik banget 🌸"];
-let bubbleTimer=null;
 function showMascotBubble(){
   const msg=bubbleMessages[Math.floor(Math.random()*bubbleMessages.length)];
   $mascotBubble.textContent=msg; $mascotBubble.classList.add('show');
-  clearTimeout(bubbleTimer); bubbleTimer=setTimeout(()=>$mascotBubble.classList.remove('show'),2800);
+  clearTimeout(TIMERS.mascotBubble); TIMERS.mascotBubble=setTimeout(()=>$mascotBubble.classList.remove('show'),2800);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2686,6 +2693,7 @@ function unlockApp(){
   clearTimers(TIMERS.unlock);
   clearTimeout(TIMERS.relockHide);
   clearTimeout(TIMERS.pinErr);
+  clearTimeout(TIMERS.mascotBubble);
   STATE.isUnlocked=true;
   sfxSuccess();
 
@@ -3750,6 +3758,7 @@ function reLockApp(){
   clearTimeout(TIMERS.pinErr);
   clearTimeout(TIMERS.relockHide);
   clearTimeout(TIMERS.gratitude);
+  clearTimeout(TIMERS.mascotBubble);
   if(TIMERS.bgmRamp){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
   if($lightbox.classList.contains('open')) closeLightbox();
 
