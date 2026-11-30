@@ -102,12 +102,12 @@
 
     /* Toast slide in/out */
     @keyframes toastIn{
-      from{opacity:0;transform:translate(-50%,16px) scale(0.88);}
-      to  {opacity:1;transform:translate(-50%,0)    scale(1);}
+      from{opacity:0;transform:translateY(16px) scale(0.88);}
+      to  {opacity:1;transform:translateY(0)    scale(1);}
     }
     @keyframes toastOut{
-      from{opacity:1;transform:translate(-50%,0)    scale(1);}
-      to  {opacity:0;transform:translate(-50%,-12px) scale(0.92);}
+      from{opacity:1;transform:translateY(0)    scale(1);}
+      to  {opacity:0;transform:translateY(-10px) scale(0.92);}
     }
 
     /* Staggered word bounce-in for hero title */
@@ -220,27 +220,26 @@
        8. TOAST NOTIFICATION
     ════════════════════════════════════════════════════ */
     #toast-wrap{
-      position:fixed; bottom:32px; left:50%;
-      transform:translate(-50%,0);
+      position:fixed; bottom:20px; left:16px; right:16px;
       z-index:calc(var(--z-top) + 10);
       pointer-events:none;
-      display:flex; flex-direction:column; align-items:center; gap:10px;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
     }
     .toast-pill{
-      background:rgba(255,255,255,.92);
+      background:rgba(255,255,255,.94);
       border:2px solid rgba(255,133,161,.35);
       border-radius:var(--radius-full);
-      padding:12px 24px;
-      max-width:calc(100vw - 32px);
-      font-family:var(--font-heading); font-size:clamp(14px,3.8vw,17px); font-weight:600;
+      padding:10px 20px;
+      max-width:min(380px, 100%);
+      font-family:var(--font-heading); font-size:clamp(12.5px,3.4vw,15.5px); font-weight:600;
       color:var(--text-primary);
       text-align:center;
       box-shadow:0 8px 28px rgba(255,133,161,.30),0 2px 8px rgba(255,133,161,.18);
       backdrop-filter:blur(20px);
       white-space:normal;
-      animation:toastIn .45s var(--spring) both;
+      animation:toastIn .42s var(--spring) both;
     }
-    .toast-pill.out{animation:toastOut .4s var(--ease-out) both;}
+    .toast-pill.out{animation:toastOut .32s var(--ease-out) both;}
 
     /* ════════════════════════════════════════════════════
        9. LOCK SCREEN (Step 2 styles preserved)
@@ -1311,13 +1310,13 @@
 
     /* Squishy smile button */
     #smile-btn{
-      display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px;
-      padding:16px 26px; max-width:100%;
+      display:inline-flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:8px;
+      padding:13px 20px; max-width:100%;
       border:3px solid rgba(255,255,255,.95); outline:none; cursor:pointer;
       border-radius:var(--radius-full);
       background:linear-gradient(135deg,#FF85A1 0%,#FF6F91 55%,#FFA8BD 100%);
       color:white; font-family:var(--font-heading);
-      font-size:clamp(14px,3.8vw,17px); font-weight:700;
+      font-size:clamp(12.5px,3.5vw,16px); font-weight:700; line-height:1.25;
       box-shadow:
         0 10px 28px rgba(255,133,161,.42),
         0  3px 10px rgba(255,133,161,.26),
@@ -1406,6 +1405,26 @@
     }
     #relock-btn:hover{ transform:translateY(-2px) scale(1.05); background:var(--color-blush); color:var(--text-primary); }
     #relock-btn:active{ transform:scale(0.95); }
+
+    /* ════════════════════════════════════════════════════
+       21. MOBILE RESPONSIVE POLISH (<= 640px)
+    ════════════════════════════════════════════════════ */
+    @media(max-width:640px){
+      #music-player{top:10px;right:10px;padding:5px 10px 5px 5px;gap:7px;}
+      body.lock-active #music-player{top:46px;right:10px;padding:4px 6px 4px 4px;gap:6px;}
+      body.lock-active #player-info{display:none;}
+      #player-disc{width:30px;height:30px;font-size:14px;}
+      #player-info{min-width:54px;max-width:86px;}
+      #player-btn{width:26px;height:26px;font-size:9px;}
+      #ls-body{padding:6px 18px 14px;gap:8px;}
+      #ls-clock-big{font-size:clamp(42px,12.5vw,56px);}
+      #ls-mascot-wrap{margin-top:16px;}
+      #ls-mascot{width:clamp(82px,22vw,104px);}
+      #pin-pad{max-width:238px;gap:8px;}
+      #section-hero{padding-top:48px;}
+      .hero-balloon{top:96px;}
+      #section-gallery,#section-letter,#section-wishes,#section-coupons,#section-smile{scroll-margin-top:54px;}
+    }
 
     /* ════════════════════════════════════════════════════
        13. SCROLLBAR & SELECTION
@@ -1996,7 +2015,7 @@ const CONFIG = {
     badgeText   : "Happy 22nd Birthday",
     titleWords  : ["Happy","Birthday,","Selma","Trisfa","Oktaviani!","🎂✨"],
     nameWords   : ["Selma","Trisfa","Oktaviani!"], // Kata yang diberi warna pink
-    subtitle    : "Semoga hari ini seindah senyummu yang manis dan sependam cinta yang kamu bawa setiap hari 🌸💕"
+    subtitle    : "Semoga hari ini seindah senyummu yang manis dan sehangat cinta yang kamu bawa setiap hari 🌸💕"
   },
 
   /* ── 5 Foto Galeri Polaroid + Secret Note ───────────── */
@@ -2288,13 +2307,16 @@ function fadeInBGM(){
    TOAST NOTIFICATION
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function showToast(msg, duration=3200){
+  /* Ganti toast lama agar tidak menumpuk di layar HP kecil */
+  $toastWrap.innerHTML='';
   const pill=document.createElement('div');
   pill.className='toast-pill';
   pill.textContent=msg;
   $toastWrap.appendChild(pill);
   setTimeout(()=>{
+    if(!pill.isConnected) return;
     pill.classList.add('out');
-    setTimeout(()=>pill.remove(),450);
+    setTimeout(()=>pill.remove(),360);
   },duration);
 }
 
