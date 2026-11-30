@@ -998,9 +998,9 @@
     .env-back{
       position:absolute; inset:0;
       border-radius:18px 18px 22px 22px;
-      background:linear-gradient(155deg,#FFE8EF 0%,#FFD6E0 100%);
-      border:2px solid rgba(255,255,255,.92);
-      box-shadow:0 14px 38px rgba(255,133,161,.24),0 4px 12px rgba(255,133,161,.14),inset 0 2px 0 rgba(255,255,255,.85);
+      background:linear-gradient(155deg,#FFEBE4 0%,#FFE0EB 100%);
+      border:2px solid rgba(255,253,249,.94);
+      box-shadow:0 14px 38px rgba(255,158,187,.24),0 4px 12px rgba(255,214,165,.18),inset 0 2px 0 rgba(255,255,255,.88);
       z-index:1;
     }
 
@@ -1008,9 +1008,9 @@
     .env-mini-letter{
       position:absolute; left:7%; right:7%; bottom:12%; height:76%;
       border-radius:14px;
-      background:linear-gradient(180deg,#FFFDF9 0%,#FFF8F2 100%);
-      border:1.5px solid rgba(255,133,161,.24);
-      box-shadow:0 4px 14px rgba(92,64,70,.08);
+      background:linear-gradient(180deg,#FFFDF9 0%,#FFF7F2 100%);
+      border:1.5px solid rgba(255,214,165,.45);
+      box-shadow:0 4px 14px rgba(78,56,61,.08);
       display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
       padding-top:16px; gap:6px;
       z-index:2;
@@ -1022,7 +1022,7 @@
     }
     .env-mini-lines{
       width:70%; height:4px; border-radius:4px;
-      background:rgba(255,133,161,.18);
+      background:rgba(255,158,187,.22);
     }
     #envelope-box.is-open .env-mini-letter{
       transform:translateY(-86px) scale(1.04);
@@ -1040,16 +1040,16 @@
     }
     .env-fold-l{
       clip-path:polygon(0 0,52% 54%,0 100%);
-      background:linear-gradient(135deg,#FFF4F7 0%,#FFE6EE 100%);
+      background:linear-gradient(135deg,#FFF7F2 0%,#FFEAF0 100%);
     }
     .env-fold-r{
       clip-path:polygon(100% 0,48% 54%,100% 100%);
-      background:linear-gradient(225deg,#FFF4F7 0%,#FFE6EE 100%);
+      background:linear-gradient(225deg,#FFF7F2 0%,#FFEAF0 100%);
     }
     .env-fold-b{
       clip-path:polygon(0 100%,50% 42%,100% 100%);
-      background:linear-gradient(to top,#FFD9E4 0%,#FFF8FA 100%);
-      filter:drop-shadow(0 -2px 6px rgba(255,133,161,.16));
+      background:linear-gradient(to top,#FFE0EB 0%,#FFFDF9 100%);
+      filter:drop-shadow(0 -2px 6px rgba(255,158,187,.16));
     }
 
     /* 3D Top Flap */
@@ -1068,11 +1068,11 @@
       -webkit-backface-visibility:hidden;
     }
     .env-flap-front{
-      background:linear-gradient(180deg,#FFC7D7 0%,#FFE1EA 100%);
-      filter:drop-shadow(0 4px 8px rgba(255,133,161,.18));
+      background:linear-gradient(180deg,#FFCEDD 0%,#FFE9EF 100%);
+      filter:drop-shadow(0 4px 8px rgba(255,158,187,.18));
     }
     .env-flap-back{
-      background:linear-gradient(180deg,#FFF5F8 0%,#FFE7EF 100%);
+      background:linear-gradient(180deg,#FFF7F2 0%,#FFEAF0 100%);
       transform:rotateX(180deg);
     }
     #envelope-box.is-open .env-flap{
@@ -1092,11 +1092,11 @@
     }
     .env-seal-heart{
       width:54px; height:54px; border-radius:50%;
-      background:linear-gradient(135deg,#FF85A1 0%,#E8607D 100%);
-      border:3px solid rgba(255,255,255,.95);
+      background:linear-gradient(135deg,var(--color-sunset-rose) 0%,var(--color-strawberry-dark) 100%);
+      border:3px solid rgba(255,253,249,.96);
       display:flex; align-items:center; justify-content:center;
       font-size:24px;
-      box-shadow:0 6px 20px rgba(255,133,161,.48),0 0 18px rgba(255,133,161,.35);
+      box-shadow:0 6px 20px rgba(255,158,187,.45),0 0 20px rgba(255,214,165,.42);
       animation:pulseGlow 2s ease-in-out infinite, bounceIdle 2.4s ease-in-out infinite;
     }
     .env-seal-pill{
@@ -1132,21 +1132,21 @@
 
     #letter-stationery{
       position:relative;
-      background-color:#FFFDF8;
+      background-color:#FFFDF9;
       background-image:repeating-linear-gradient(
         to bottom,
         transparent 0px,
         transparent 31px,
-        rgba(255,133,161,.14) 31px,
-        rgba(255,133,161,.14) 32px
+        rgba(255,158,187,.14) 31px,
+        rgba(255,158,187,.14) 32px
       );
-      border:2.5px solid rgba(255,214,224,.85);
+      border:2.5px solid rgba(255,214,165,.62);
       border-radius:var(--radius-lg);
       padding:36px 26px 32px 34px;
       box-shadow:
-        0 18px 48px rgba(255,133,161,.22),
-        0  4px 14px rgba(92,64,70,.08),
-        inset 0 2px 0 rgba(255,255,255,1);
+        0 18px 48px rgba(255,158,187,.22),
+        0  4px 16px rgba(255,214,165,.18),
+        inset 0 2px 0 rgba(255,253,249,1);
       overflow:hidden;
     }
     /* Cute notebook pink vertical margin line */
@@ -1284,6 +1284,7 @@
       display:flex; align-items:stretch;
       border-radius:22px;
       cursor:pointer; user-select:none;
+      touch-action:manipulation;
       -webkit-tap-highlight-color:transparent;
       /* Cross-browser perforated side semi-circles (no mask-composite needed) */
       -webkit-mask-image:
@@ -1306,16 +1307,16 @@
     .coupon-ticket:hover{ transform:translateY(-5px) scale(1.025); }
     .coupon-ticket:active{ transform:scale(0.97); }
     .coupon-ticket-shadow{
-      filter:drop-shadow(0 8px 20px rgba(255,133,161,.22));
+      filter:drop-shadow(0 8px 20px rgba(255,158,187,.22));
       transition:filter .3s;
     }
     .coupon-ticket-shadow:hover{
-      filter:drop-shadow(0 14px 28px rgba(255,133,161,.32));
+      filter:drop-shadow(0 14px 28px rgba(255,158,187,.32));
     }
 
-    .coupon-theme-0{ background:linear-gradient(135deg,#FFE5EC 0%,#FFF5F8 55%,#FFE9F0 100%); }
-    .coupon-theme-1{ background:linear-gradient(135deg,#EDE4FF 0%,#F9F6FF 55%,#FFE6F0 100%); }
-    .coupon-theme-2{ background:linear-gradient(135deg,#FFF0E0 0%,#FFFDF5 55%,#E2F7EC 100%); }
+    .coupon-theme-0{ background:linear-gradient(135deg,#FFE8EE 0%,#FFFDF9 55%,#FFF1E6 100%); }
+    .coupon-theme-1{ background:linear-gradient(135deg,#EFE6FF 0%,#FFFDF9 55%,#FFEAF0 100%); }
+    .coupon-theme-2{ background:linear-gradient(135deg,#FFEBD6 0%,#FFFDF9 55%,#E4F6EC 100%); }
 
     .coupon-main{
       flex:1; padding:22px 16px 22px 24px;
@@ -1447,13 +1448,13 @@
       padding:13px 20px; max-width:100%;
       border:3px solid rgba(255,255,255,.95); outline:none; cursor:pointer;
       border-radius:var(--radius-full);
-      background:linear-gradient(135deg,#FF85A1 0%,#FF6F91 55%,#FFA8BD 100%);
+      background:linear-gradient(135deg,var(--color-sunset-rose) 0%,var(--color-strawberry-dark) 56%,#FFBA9E 100%);
       color:white; font-family:var(--font-heading);
       font-size:clamp(12.5px,3.5vw,16px); font-weight:700; line-height:1.25;
       box-shadow:
-        0 10px 28px rgba(255,133,161,.42),
-        0  3px 10px rgba(255,133,161,.26),
-        inset 0 2px 0 rgba(255,255,255,.45);
+        0 10px 28px rgba(255,158,187,.42),
+        0  3px 12px rgba(255,214,165,.28),
+        inset 0 2px 0 rgba(255,253,249,.48);
       transition:transform .28s var(--spring), box-shadow .28s;
       touch-action:manipulation; user-select:none;
       -webkit-tap-highlight-color:transparent;
@@ -2107,10 +2108,10 @@
   <!-- ═══════════════════════════════════════════════════════
        § BIRTHDAY COUPONS SECTION — 3 Interactive Tickets
   ═══════════════════════════════════════════════════════ -->
-  <section id="section-coupons" aria-label="Kupon Ulang Tahun Khusus Selma">
+  <section id="section-coupons" aria-label="Kupon Perayaan untuk Selma">
     <div class="gallery-header" style="margin-bottom:30px;">
-      <h2 class="gallery-title">🎟️ Kupon Ulang Tahun Khusus Selma</h2>
-      <p class="gallery-sub">Tap kuponnya untuk diklaim — berlaku selamanya tanpa kadaluarsa 💖</p>
+      <h2 class="gallery-title">🎟️ Kupon Perayaan untuk Selma</h2>
+      <p class="gallery-sub">Tap kuponnya untuk diklaim — berlaku selamanya untuk semua manja &amp; bahagiamu 💖</p>
     </div>
     <div id="coupon-grid" role="list" aria-label="Daftar kupon ulang tahun"></div>
   </section>
@@ -2150,6 +2151,7 @@
     <div class="footer-divider" aria-hidden="true"></div>
     <p class="footer-credit">
       Dibuat dengan sepenuh 💖 khusus untuk <strong style="color:var(--color-strawberry-dark);">Selma Trisfa Oktaviani</strong>
+      <br><span style="font-family:var(--font-body);font-size:12.5px;font-weight:500;color:var(--text-soft);">✨ Semua tentangmu layak dirayakan hari ini dan seterusnya 🕯️🌷</span>
     </p>
     <button id="relock-btn" type="button" aria-label="Kunci layar lagi">
       Kunci Layar Lagi 🔒
@@ -2276,13 +2278,13 @@ const CONFIG = {
   letter: {
     salutation: "Kepada Selma-ku yang paling cantik,",
     body: [
-      "Selamat ulang tahun, sayangku! Hari ini, 23 Oktober, adalah salah satu hari paling istimewa di seluruh alam semesta — karena itulah hari di mana kamu hadir ke dunia ini. 🌸",
-      "Setiap hari bersamamu terasa seperti hadiah yang aku syukuri. Senyummu yang membuat pagiku lebih cerah, tawa kecilmu yang jadi melodi favorit aku, dan caramu yang selalu bikin aku merasa jadi orang paling beruntung di dunia.",
-      "Di hari ulang tahunmu yang ke-{age} ini, aku doakan dari lubuk hati paling dalam: semoga semua impianmu terwujud, semoga kebahagiaan selalu memelukmu, dan semoga kamu terus bersinar setiap harinya.",
+      "Selamat ulang tahun, sayangku! Hari ini, 23 Oktober, adalah salah satu hari paling istimewa — karena itulah hari di mana kamu hadir ke dunia ini dan bikin hidupku jauh lebih hangat. 🌸",
+      "Setiap hari bersamamu terasa seperti hadiah yang selalu aku syukuri. Senyummu yang menenangkan, tawa kecilmu yang jadi melodi favoritku, sampai semua hal kecil tentangmu selalu terasa layak untuk dirayakan.",
+      "Di hari ulang tahunmu yang ke-{age} ini, aku doakan dari lubuk hati paling dalam: semoga semua impianmu terwujud, semoga kebahagiaan selalu memelukmu, dan semoga kamu selalu merasa dicintai dengan utuh.",
       "Aku sayang kamu, Selma. Selalu. 💕"
     ],
-    closing: "Dengan segenap rasa cinta,",
-    sender : "— Orang yang paling bersyukur bisa kenal kamu 🌷"
+    closing: "Dengan segenap rasa cinta & syukur,",
+    sender : "— Orang yang paling bersyukur merayakanmu 🌷"
   },
 
   /* ── Kartu Doa & Harapan ────────────────────────────── */
@@ -2328,6 +2330,8 @@ const CONFIG = {
     "Gemes banget sih pacarku! 🥰",
     "Senyumnya manis banget kayak gula kapas ☁️",
     "Love you to the moon and back! 🌙💖",
+    "Senyummu hal paling layak dirayakan hari ini 🕯️💛",
+    "Boleh nggak senyum semanis ini buat aku terus? 🌷💕",
     "Dunia langsung cerah tiap kamu senyum ✨",
     "Aduh, hati aku meleleh lihat senyummu 🫠💕",
     "Jangan berhenti senyum ya cantikkuu 🌸"
