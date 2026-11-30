@@ -172,12 +172,6 @@
       50%    {transform:translateY(10px);}
     }
 
-    /* Hero section fade-up stagger wrapper */
-    @keyframes heroSectionIn{
-      from{opacity:0;transform:translateY(40px);}
-      to  {opacity:1;transform:translateY(0);}
-    }
-
     /* ════════════════════════════════════════════════════
        5. AMBIENT LAYER
     ════════════════════════════════════════════════════ */
@@ -299,7 +293,7 @@
     .pin-key.key-clear{background:rgba(255,245,248,.65);font-size:clamp(10px,3vw,13px);font-family:var(--font-body);font-weight:700;color:var(--color-strawberry-dark);}
     #pin-error-msg{font-family:var(--font-handwrite);font-size:clamp(14px,4vw,16px);color:#E8607D;text-align:center;min-height:24px;line-height:1.4;opacity:0;transition:opacity .25s;}
     #pin-error-msg.show{opacity:1;}
-    #ls-clue-btn{background:transparent;border:none;cursor:pointer;font-family:var(--font-handwrite);font-size:clamp(13px,3.5vw,15px);color:var(--text-soft);padding:6px 10px;border-radius:var(--radius-full);transition:color .2s,transform .2s var(--spring);text-decoration:underline dotted rgba(255,133,161,.5);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+    #ls-clue-btn{background:transparent;border:none;cursor:pointer;font-family:var(--font-handwrite);font-size:clamp(13px,3.5vw,15px);color:var(--text-soft);padding:8px 14px;min-height:40px;border-radius:var(--radius-full);transition:color .2s,transform .2s var(--spring);text-decoration:underline dotted rgba(255,133,161,.5);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
     #ls-clue-btn:hover{color:var(--color-strawberry);transform:scale(1.05);}
     #clue-popup{position:fixed;bottom:0;left:0;right:0;z-index:calc(var(--z-modal) + 10);display:flex;justify-content:center;align-items:flex-end;pointer-events:none;padding:0 16px 20px;}
     #clue-balloon{background:white;border:2px solid rgba(255,133,161,.35);border-radius:24px 24px 24px 6px;padding:18px 22px;max-width:320px;width:100%;box-shadow:0 8px 32px rgba(255,133,161,.22),0 2px 8px rgba(255,133,161,.14);font-family:var(--font-handwrite);font-size:17px;color:var(--text-secondary);text-align:center;line-height:1.6;pointer-events:all;opacity:0;transform:translateY(20px) scale(0.92);transition:opacity .35s var(--ease-out),transform .35s var(--spring);}
@@ -311,13 +305,9 @@
     /* ════════════════════════════════════════════════════
        10. MAIN CONTENT BASE
     ════════════════════════════════════════════════════ */
-    #main-content{display:none;opacity:0;min-height:100dvh;width:100%;overflow-x:hidden;position:relative;z-index:var(--z-content);padding-bottom:24px;}
+    #main-content{display:none;opacity:0;min-height:100dvh;width:100%;overflow-x:hidden;overflow-x:clip;position:relative;z-index:var(--z-content);padding-bottom:24px;}
     #main-content.visible{display:block;}
     #main-content.shown{opacity:1;}
-    .section-placeholder{width:100%;max-width:900px;margin:0 auto;padding:40px 20px;}
-    .section-heading{font-family:var(--font-heading);font-size:clamp(24px,5vw,36px);font-weight:700;color:var(--text-primary);text-align:center;margin-bottom:8px;}
-    .section-sub{font-family:var(--font-handwrite);font-size:clamp(16px,3vw,20px);color:var(--text-secondary);text-align:center;margin-bottom:32px;}
-    .shimmer-box{border-radius:var(--radius-md);background:linear-gradient(90deg,rgba(255,214,224,.4) 25%,rgba(255,255,255,.7) 50%,rgba(255,214,224,.4) 75%);background-size:200% 100%;animation:shimmer 1.8s ease-in-out infinite;}
 
     /* ════════════════════════════════════════════════════
        11. HERO SECTION
@@ -345,6 +335,7 @@
       pointer-events:none; user-select:none;
       z-index:1;
     }
+    .hero-balloon svg{width:clamp(44px,10vw,70px);height:auto;}
     .hero-balloon-l{left:clamp(4px,3vw,40px);animation:balloonFloat  3.4s ease-in-out infinite;}
     .hero-balloon-r{right:clamp(4px,3vw,40px);animation:balloonFloatR 3.8s ease-in-out infinite;}
 
@@ -645,12 +636,6 @@
       animation:twinkle 3s ease-in-out infinite;
     }
 
-    /* ═══ Keyframes for polaroid ═══════════════════════════ */
-    @keyframes polaroidScrollIn{
-      from{opacity:0;transform:translateY(48px) scale(0.88);}
-      to  {opacity:1;transform:translateY(0) scale(1);}
-    }
-
     /* ════════════════════════════════════════════════════
        15. LIGHTBOX MODAL
     ════════════════════════════════════════════════════ */
@@ -691,11 +676,12 @@
     /* Close button */
     #lb-close{
       position:absolute; top:12px; right:14px;
-      width:32px; height:32px; border-radius:50%; border:none;
+      width:36px; height:36px; border-radius:50%; border:none;
       background:rgba(255,214,224,.70); color:var(--text-primary);
       font-size:16px; cursor:pointer; display:flex;
       align-items:center; justify-content:center;
       transition:transform var(--duration-fast) var(--spring), background var(--duration-fast);
+      touch-action:manipulation;
       z-index:2;
     }
     #lb-close:hover{ transform:scale(1.18) rotate(90deg); background:var(--color-strawberry-soft); }
@@ -1606,7 +1592,7 @@
 
     <!-- Heart balloons (decorative, left & right) -->
     <div class="hero-balloon hero-balloon-l" aria-hidden="true">
-      <svg width="clamp(44px,10vw,70px)" viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
         <defs><radialGradient id="balLGrad" cx="40%" cy="30%" r="55%"><stop offset="0%" stop-color="#FFB3CC"/><stop offset="100%" stop-color="#FF85A1"/></radialGradient></defs>
         <path d="M35,15 C20,-2 2,-2 2,18 C2,35 35,65 35,65 C35,65 68,35 68,18 C68,-2 50,-2 35,15Z" fill="url(#balLGrad)"/>
         <ellipse cx="24" cy="22" rx="8" ry="5" fill="rgba(255,255,255,0.35)" transform="rotate(-30,24,22)"/>
@@ -1615,7 +1601,7 @@
       </svg>
     </div>
     <div class="hero-balloon hero-balloon-r" aria-hidden="true">
-      <svg width="clamp(44px,10vw,70px)" viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
         <defs><radialGradient id="balRGrad" cx="40%" cy="30%" r="55%"><stop offset="0%" stop-color="#D4B8FF"/><stop offset="100%" stop-color="#C4A8E0"/></radialGradient></defs>
         <path d="M35,15 C20,-2 2,-2 2,18 C2,35 35,65 35,65 C35,65 68,35 68,18 C68,-2 50,-2 35,15Z" fill="url(#balRGrad)"/>
         <ellipse cx="24" cy="22" rx="8" ry="5" fill="rgba(255,255,255,0.35)" transform="rotate(-30,24,22)"/>
@@ -2064,7 +2050,7 @@ const CONFIG = {
     body: [
       "Selamat ulang tahun, sayangku! Hari ini, 23 Oktober, adalah salah satu hari paling istimewa di seluruh alam semesta — karena itulah hari di mana kamu hadir ke dunia ini. 🌸",
       "Setiap hari bersamamu terasa seperti hadiah yang aku syukuri. Senyummu yang membuat pagiku lebih cerah, tawa kecilmu yang jadi melodi favorit aku, dan caramu yang selalu bikin aku merasa jadi orang paling beruntung di dunia.",
-      "Di hari ulang tahunmu yang ke-" + (new Date().getFullYear() - 2004) + " ini, aku doakan dari lubuk hati paling dalam: semoga semua impianmu terwujud, semoga kebahagiaan selalu memelukmu, dan semoga kamu terus bersinar setiap harinya.",
+      "Di hari ulang tahunmu yang ke-{age} ini, aku doakan dari lubuk hati paling dalam: semoga semua impianmu terwujud, semoga kebahagiaan selalu memelukmu, dan semoga kamu terus bersinar setiap harinya.",
       "Aku sayang kamu, Selma. Selalu. 💕"
     ],
     closing: "Dengan segenap rasa cinta,",
@@ -2144,6 +2130,34 @@ const STATE = {
   claimedCoupons: new Set()
 };
 
+/* Registry timer untuk mencegah race condition & timer bocor saat re-lock / klik cepat */
+const TIMERS = {
+  bgmRamp     : null,
+  toastHide   : null,
+  toastRm     : null,
+  mascotTyping: null,
+  pinCheck    : null,
+  pinErr      : null,
+  clueHide    : null,
+  relockHide  : null,
+  lbNav       : null,
+  lbBounce    : null,
+  smileBubble : null,
+  unlock      : [],
+  cake        : [],
+  envelope    : []
+};
+
+function clearTimers(list){
+  while(list.length) clearTimeout(list.pop());
+}
+
+function safeConfetti(opts){
+  if(typeof confetti==='function'){
+    try{ confetti(opts); }catch(e){}
+  }
+}
+
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    DOM REFS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -2184,6 +2198,7 @@ const $smokeContainer = document.getElementById('smoke-container');
 let audioCtx = null;
 function getAudioCtx(){
   if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
   return audioCtx;
 }
 function playTone(freq,type='sine',duration=.12,volume=.18,attack=.01,release=.08){
@@ -2285,18 +2300,21 @@ function setupMusicPlayer(){
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function fadeInBGM(){
   if(STATE.isPlaying) return;
+  if(TIMERS.bgmRamp){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
   $audio.volume=0;
   $audio.play().then(()=>{
     STATE.isPlaying=true;
     $playerBtn.textContent="⏸";
+    $playerBtn.setAttribute('aria-label','Pause musik');
     $playerDisc.classList.add('spinning');
     $playerEq.classList.remove('paused');
     // Ramp volume 0→1 over 2 seconds
     let v=0, step=0.05;
-    const ramp=setInterval(()=>{
+    TIMERS.bgmRamp=setInterval(()=>{
+      if($audio.paused){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; return; }
       v=Math.min(1,v+step);
       $audio.volume=v;
-      if(v>=1) clearInterval(ramp);
+      if(v>=1){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
     },100);
   }).catch(()=>{
     // Audio not available or blocked — graceful silent fail
@@ -2308,15 +2326,17 @@ function fadeInBGM(){
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function showToast(msg, duration=3200){
   /* Ganti toast lama agar tidak menumpuk di layar HP kecil */
+  clearTimeout(TIMERS.toastHide);
+  clearTimeout(TIMERS.toastRm);
   $toastWrap.innerHTML='';
   const pill=document.createElement('div');
   pill.className='toast-pill';
   pill.textContent=msg;
   $toastWrap.appendChild(pill);
-  setTimeout(()=>{
+  TIMERS.toastHide=setTimeout(()=>{
     if(!pill.isConnected) return;
     pill.classList.add('out');
-    setTimeout(()=>pill.remove(),360);
+    TIMERS.toastRm=setTimeout(()=>pill.remove(),360);
   },duration);
 }
 
@@ -2324,19 +2344,17 @@ function showToast(msg, duration=3200){
    CONFETTI SEQUENCE (multi-origin)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 const CONFETTI_COLORS=['#FF85A1','#FFD6E0','#FFF0A5','#C8B6FF','#B8F2E6','#FFE5D9','#FFFFFF'];
-function confettiSequence(){
-  // Burst 1: bottom-left
-  confetti({particleCount:70,angle:60,spread:80,origin:{x:.05,y:.95},colors:CONFETTI_COLORS,zIndex:9999});
-  // Burst 2: bottom-right
-  setTimeout(()=>confetti({particleCount:70,angle:120,spread:80,origin:{x:.95,y:.95},colors:CONFETTI_COLORS,zIndex:9999}),150);
-  // Burst 3: top-center
-  setTimeout(()=>confetti({particleCount:100,angle:270,spread:60,startVelocity:35,origin:{x:.5,y:.05},colors:CONFETTI_COLORS,shapes:['circle','square'],scalar:1.2,zIndex:9999}),350);
-  // Burst 4: left side
-  setTimeout(()=>confetti({particleCount:50,angle:45,spread:70,origin:{x:.1,y:.5},colors:CONFETTI_COLORS,zIndex:9999}),550);
-  // Burst 5: right side
-  setTimeout(()=>confetti({particleCount:50,angle:135,spread:70,origin:{x:.9,y:.5},colors:CONFETTI_COLORS,zIndex:9999}),700);
-  // Burst 6: big center finale
-  setTimeout(()=>confetti({particleCount:150,spread:100,startVelocity:28,origin:{x:.5,y:.6},colors:CONFETTI_COLORS,shapes:['circle','square'],zIndex:9999}),1000);
+function confettiSequence(bucket=null){
+  const schedule = (fn, delay)=>{
+    const id = setTimeout(fn, delay);
+    if(bucket) bucket.push(id);
+  };
+  safeConfetti({particleCount:70,angle:60,spread:80,origin:{x:.05,y:.95},colors:CONFETTI_COLORS,zIndex:9999});
+  schedule(()=>safeConfetti({particleCount:70,angle:120,spread:80,origin:{x:.95,y:.95},colors:CONFETTI_COLORS,zIndex:9999}),150);
+  schedule(()=>safeConfetti({particleCount:100,angle:270,spread:60,startVelocity:35,origin:{x:.5,y:.05},colors:CONFETTI_COLORS,shapes:['circle','square'],scalar:1.2,zIndex:9999}),350);
+  schedule(()=>safeConfetti({particleCount:50,angle:45,spread:70,origin:{x:.1,y:.5},colors:CONFETTI_COLORS,zIndex:9999}),550);
+  schedule(()=>safeConfetti({particleCount:50,angle:135,spread:70,origin:{x:.9,y:.5},colors:CONFETTI_COLORS,zIndex:9999}),700);
+  schedule(()=>safeConfetti({particleCount:150,spread:100,startVelocity:28,origin:{x:.5,y:.6},colors:CONFETTI_COLORS,shapes:['circle','square'],zIndex:9999}),1000);
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2350,6 +2368,7 @@ const MouthError   = document.getElementById('mouth-error');
 const MouthSuccess = document.getElementById('mouth-success');
 
 function mascotSetState(state){
+  clearTimeout(TIMERS.mascotTyping);
   $mascot.classList.remove('state-typing','state-error','state-success');
   EyesNormal.setAttribute('opacity','0'); EyesError.setAttribute('opacity','0'); EyesSuccess.setAttribute('opacity','0');
   MouthNormal.setAttribute('opacity','0'); MouthError.setAttribute('opacity','0'); MouthSuccess.setAttribute('opacity','0');
@@ -2359,7 +2378,7 @@ function mascotSetState(state){
   } else if(state==='typing'){
     EyesNormal.setAttribute('opacity','1'); MouthNormal.setAttribute('opacity','1');
     $mascot.style.animation=''; void $mascot.offsetWidth; $mascot.classList.add('state-typing');
-    setTimeout(()=>{ if(!STATE.isErroring&&!STATE.isUnlocked) mascotSetState('idle'); },450);
+    TIMERS.mascotTyping=setTimeout(()=>{ if(!STATE.isErroring&&!STATE.isUnlocked) mascotSetState('idle'); },450);
   } else if(state==='error'){
     EyesError.setAttribute('opacity','1'); MouthError.setAttribute('opacity','1');
     $mascot.style.animation=''; void $mascot.offsetWidth; $mascot.classList.add('state-error');
@@ -2394,12 +2413,13 @@ function updatePinDots(errorMode=false){
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function showPinError(){
   STATE.isErroring=true;
+  clearTimeout(TIMERS.pinErr);
   const msg=CONFIG.errorMessages[Math.floor(Math.random()*CONFIG.errorMessages.length)];
   $pinErrMsg.textContent=msg; $pinErrMsg.classList.add('show');
   sfxError(); mascotSetState('error'); updatePinDots(true);
   $pinDotsAll.classList.remove('shake'); void $pinDotsAll.offsetWidth; $pinDotsAll.classList.add('shake');
   $pinPad.style.animation=''; void $pinPad.offsetWidth; $pinPad.style.animation='shakeX .5s ease-out';
-  setTimeout(()=>{
+  TIMERS.pinErr=setTimeout(()=>{
     $pinPad.style.animation=''; $pinDotsAll.classList.remove('shake');
     $pinErrMsg.classList.remove('show');
     STATE.pinInput=''; STATE.isErroring=false;
@@ -2411,30 +2431,34 @@ function showPinError(){
    UNLOCK APP — Multi-stage Sequence
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function unlockApp(){
+  if(STATE.isUnlocked) return;
+  clearTimers(TIMERS.unlock);
+  clearTimeout(TIMERS.relockHide);
+  clearTimeout(TIMERS.pinErr);
   STATE.isUnlocked=true;
   sfxSuccess();
 
   /* Stage 1 (0ms): mascot success + toast */
   mascotSetState('success');
-  showToast("Yeay! Selamat datang, Selma sayang 💖", 3800);
+  showToast(`Yeay! Selamat datang, ${CONFIG.nickname} sayang 💖`, 3800);
 
   /* Stage 2 (400ms): confetti burst */
-  setTimeout(()=>confettiSequence(), 400);
+  TIMERS.unlock.push(setTimeout(()=>confettiSequence(TIMERS.unlock), 400));
 
   /* Stage 3 (700ms): fade-in BGM + curtain exit → main content */
-  setTimeout(()=>{
+  TIMERS.unlock.push(setTimeout(()=>{
     fadeInBGM();
 
     /* Curtain animation (lock slides up) */
-    setTimeout(()=>{
+    TIMERS.unlock.push(setTimeout(()=>{
       $lock.classList.add('lock-exit');
-      setTimeout(()=>{
+      TIMERS.unlock.push(setTimeout(()=>{
         $lock.style.display='none';
         document.body.classList.remove('lock-active');
 
         /* Reveal main content */
         $main.classList.add('visible');
-        setTimeout(()=>{
+        TIMERS.unlock.push(setTimeout(()=>{
           $main.classList.add('shown');
           buildHeroSection();
           initCake();
@@ -2442,11 +2466,11 @@ function unlockApp(){
           renderLetter();
           renderWishes();
           renderCoupons();
-        },80);
+        },80));
 
-      },800); /* match curtainUp duration */
-    },200);
-  },700);
+      },800)); /* match curtainUp duration */
+    },200));
+  },700));
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2459,11 +2483,23 @@ function handlePinKey(key,btnEl=null){
   sfxKeyPress(); sfxDot(STATE.pinInput.length); mascotSetState('typing');
   STATE.pinInput+=key; updatePinDots(false);
   if(STATE.pinInput.length===CONFIG.pin.length){
-    setTimeout(()=>{ if(STATE.pinInput===CONFIG.pin) unlockApp(); else showPinError(); },160);
+    clearTimeout(TIMERS.pinCheck);
+    TIMERS.pinCheck=setTimeout(()=>{
+      if(STATE.isUnlocked||STATE.isErroring) return;
+      if(STATE.pinInput===CONFIG.pin) unlockApp(); else showPinError();
+    },160);
   }
 }
-function handleDel(){if(STATE.isErroring||STATE.isUnlocked) return;if(STATE.pinInput.length>0){STATE.pinInput=STATE.pinInput.slice(0,-1);updatePinDots(false);playTone(400,'sine',.08,.10,.005,.06);}}
-function handleClear(){if(STATE.isErroring||STATE.isUnlocked) return;STATE.pinInput='';updatePinDots(false);playTone(350,'sine',.1,.10,.005,.07);}
+function handleDel(){
+  if(STATE.isErroring||STATE.isUnlocked) return;
+  clearTimeout(TIMERS.pinCheck);
+  if(STATE.pinInput.length>0){STATE.pinInput=STATE.pinInput.slice(0,-1);updatePinDots(false);playTone(400,'sine',.08,.10,.005,.06);}
+}
+function handleClear(){
+  if(STATE.isErroring||STATE.isUnlocked) return;
+  clearTimeout(TIMERS.pinCheck);
+  STATE.pinInput='';updatePinDots(false);playTone(350,'sine',.1,.10,.005,.07);
+}
 
 function setupPinPad(){
   $pinPad.addEventListener('click',e=>{const btn=e.target.closest('[data-key]');if(!btn) return;handlePinKey(btn.dataset.key,btn);});
@@ -2473,6 +2509,7 @@ function setupPinPad(){
     if(STATE.isUnlocked) return;
     if(e.key>='0'&&e.key<='9') handlePinKey(e.key);
     if(e.key==='Backspace') handleDel();
+    if(e.key==='Escape'&&STATE.clueOpen){ closeCluePopup(); return; }
     if(e.key==='Delete'||e.key==='Escape') handleClear();
   });
 }
@@ -2480,10 +2517,26 @@ function setupPinPad(){
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    CLUE POPUP
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function closeCluePopup(playSound=true){
+  if(!STATE.clueOpen) return;
+  clearTimeout(TIMERS.clueHide);
+  $clueBalloon.classList.remove('show');
+  STATE.clueOpen=false;
+  TIMERS.clueHide=setTimeout(()=>$cluePopup.setAttribute('aria-hidden','true'),400);
+  if(playSound) playTone(500,'sine',.1,.12,.005,.08);
+}
+
 function setupClue(){
-  $clueBtn.addEventListener('click',e=>{e.stopPropagation();playTone(660,'sine',.12,.15,.01,.1);$cluePopup.setAttribute('aria-hidden','false');$clueBalloon.classList.add('show');STATE.clueOpen=true;});
-  $clueClose.addEventListener('click',e=>{e.stopPropagation();$clueBalloon.classList.remove('show');STATE.clueOpen=false;setTimeout(()=>$cluePopup.setAttribute('aria-hidden','true'),400);playTone(500,'sine',.1,.12,.005,.08);});
-  $cluePopup.addEventListener('click',e=>{if(e.target===$cluePopup){$clueBalloon.classList.remove('show');STATE.clueOpen=false;setTimeout(()=>$cluePopup.setAttribute('aria-hidden','true'),400);}});
+  $clueBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    clearTimeout(TIMERS.clueHide);
+    playTone(660,'sine',.12,.15,.01,.1);
+    $cluePopup.setAttribute('aria-hidden','false');
+    $clueBalloon.classList.add('show');
+    STATE.clueOpen=true;
+  });
+  $clueClose.addEventListener('click',e=>{e.stopPropagation();closeCluePopup(true);});
+  $cluePopup.addEventListener('click',e=>{if(e.target===$cluePopup) closeCluePopup(false);});
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2498,8 +2551,9 @@ function setupMascotInteractions(){
    HERO SECTION BUILD
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function buildHeroSection(){
+  const age = calcAge(CONFIG.birthdate);
   /* Badge */
-  if($heroBadge) $heroBadge.textContent = CONFIG.hero.badgeText;
+  if($heroBadge) $heroBadge.textContent = CONFIG.hero.badgeText.replace('{age}', String(age));
 
   /* Staggered title words */
   if($heroTitle){
@@ -2508,7 +2562,6 @@ function buildHeroSection(){
       const span=document.createElement('span');
       span.className='hero-word' + (CONFIG.hero.nameWords.includes(word)?' name-word':'');
       span.textContent=word;
-      /* stagger delay: 0.3s base + 0.08s per word (after unlock settle) */
       span.style.animationDelay=`${0.3+i*0.09}s`;
       $heroTitle.appendChild(span);
     });
@@ -2524,16 +2577,13 @@ function buildHeroSection(){
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    BIRTHDAY CAKE — CANDLE SYSTEM
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-/* Flame & glow element refs */
 const CANDLE_DATA = [
-  { flameId:'flame-left',  glowId:'candle-glow-l', cx:106, cy:50 },
-  { flameId:'flame-center',glowId:'candle-glow-c', cx:150, cy:44 },
-  { flameId:'flame-right', glowId:'candle-glow-r', cx:194, cy:50 }
+  { flameId:'flame-left',  glowId:'candle-glow-l' },
+  { flameId:'flame-center',glowId:'candle-glow-c' },
+  { flameId:'flame-right', glowId:'candle-glow-r' }
 ];
 
 function spawnSmokePuff(cxPct, cyPct){
-  /* cxPct/cyPct are percentages relative to cake-wrap */
-  const wrap=$cakeWrap.getBoundingClientRect();
   const puff=document.createElement('div');
   puff.className='smoke-puff';
   puff.style.cssText=`
@@ -2549,58 +2599,54 @@ function spawnSmokePuff(cxPct, cyPct){
 
 function blowCandles(){
   if(!STATE.candlesLit) return;
+  clearTimers(TIMERS.cake);
   STATE.candlesLit=false;
 
   sfxBlow();
 
   /* Extinguish candles sequentially */
   CANDLE_DATA.forEach((c,i)=>{
-    setTimeout(()=>{
+    TIMERS.cake.push(setTimeout(()=>{
       const flameEl=document.getElementById(c.flameId);
       const glowEl =document.getElementById(c.glowId);
       if(!flameEl) return;
 
-      /* Shrink flame then hide */
       flameEl.style.transition='opacity .35s ease-out, transform .35s ease-out';
       flameEl.style.opacity='0';
       flameEl.style.transform='scale(0.1)';
-      if(glowEl) { glowEl.style.transition='opacity .4s'; glowEl.style.opacity='0'; }
+      if(glowEl){ glowEl.style.transition='opacity .4s'; glowEl.style.opacity='0'; }
 
-      /* Stop sway animation */
       const group=flameEl.closest('.candle-flame-group');
-      if(group){group.style.animation='none';}
+      if(group) group.style.animation='none';
 
-      /* Spawn smoke puffs */
       const positions=[[38,22],[50,18],[65,22]];
       const [px,py]=positions[i];
-      for(let s=0;s<3;s++) setTimeout(()=>spawnSmokePuff(px+Math.random()*6-3,py),s*180);
-
-    },i*200);
+      for(let s=0;s<3;s++){
+        TIMERS.cake.push(setTimeout(()=>spawnSmokePuff(px+Math.random()*6-3,py),s*180));
+      }
+    },i*200));
   });
 
   /* After all blown (600ms + buffer) */
-  setTimeout(()=>{
-    /* Extra confetti */
-    confettiSequence();
+  TIMERS.cake.push(setTimeout(()=>{
+    confettiSequence(TIMERS.cake);
     sfxWish();
-    showToast("🥳 Semoga semua wish-mu terkabul ya Selma! 💖",4000);
+    showToast(`🥳 Semoga semua wish-mu terkabul ya ${CONFIG.nickname}! 💖`,4000);
 
-    /* Show wish card + relight button */
     $wishCard.classList.add('show');
     $relightBtn.classList.add('show');
 
-    /* Update blow button */
     $blowBtn.style.opacity='0.4';
     $blowBtn.style.pointerEvents='none';
     $cakeWrap.style.cursor='default';
 
-    /* Update instruction */
     const ins=document.getElementById('cake-instruction');
     if(ins) ins.textContent='✨ Make a wish sudah dilakukan! Semoga terkabul ya~ 🌸';
-  },800);
+  },800));
 }
 
 function relightCandles(){
+  clearTimers(TIMERS.cake);
   STATE.candlesLit=true;
 
   /* Restore flames */
@@ -2611,9 +2657,9 @@ function relightCandles(){
     flameEl.style.transition='opacity .4s, transform .4s var(--spring)';
     flameEl.style.opacity='1';
     flameEl.style.transform='';
-    if(glowEl){glowEl.style.opacity='1';}
+    if(glowEl) glowEl.style.opacity='1';
     const group=flameEl.closest('.candle-flame-group');
-    if(group){group.style.animation='';}
+    if(group) group.style.animation='';
   });
 
   /* Reset UI */
@@ -2841,10 +2887,11 @@ function lbPopulate(index){
   $lbTag.textContent    = photo.tag;
   $lbSecret.textContent = photo.secretNote || photo.secret || '';
 
-  /* Counter & nav */
+  /* Counter & nav (supports safe wrap-around) */
   $lbCounter.textContent = `${index+1} / ${CONFIG.photos.length}`;
-  $lbPrev.disabled = (index === 0);
-  $lbNext.disabled = (index === CONFIG.photos.length - 1);
+  const singlePhoto = CONFIG.photos.length <= 1;
+  $lbPrev.disabled = singlePhoto;
+  $lbNext.disabled = singlePhoto;
 
   /* Love count */
   $lbLoveCount.textContent = loveCounters[index] || 0;
@@ -2868,9 +2915,11 @@ function openLightbox(index){
 }
 
 function closeLightbox(){
+  clearTimeout(TIMERS.lbNav);
   $lightbox.classList.remove('open');
   $lightbox.setAttribute('aria-hidden','true');
   document.body.style.overflow = '';
+  $lbPanel.style.transform = '';
   playTone(440,'sine',.10,.10,.005,.08);
 }
 
@@ -2878,11 +2927,13 @@ function closeLightbox(){
    LIGHTBOX — NAVIGATION
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function lbNavigate(dir){
-  const next = lbIndex + dir;
-  if(next < 0 || next >= CONFIG.photos.length) return;
+  const total = CONFIG.photos.length;
+  if(total <= 1) return;
+  clearTimeout(TIMERS.lbNav);
+  const next = (lbIndex + dir + total) % total;
   /* Slide panel hint */
   $lbPanel.style.transform = `translateX(${dir > 0 ? '-18px' : '18px'}) scale(0.97)`;
-  setTimeout(()=>{
+  TIMERS.lbNav = setTimeout(()=>{
     lbPopulate(next);
     $lbPanel.style.transform = '';
   },120);
@@ -2967,12 +3018,13 @@ function setupLightbox(){
   /* Love button */
   $lbLoveBtn.addEventListener('click', e=>{
     e.stopPropagation();
+    clearTimeout(TIMERS.lbBounce);
     loveCounters[lbIndex]++;
     $lbLoveCount.textContent = loveCounters[lbIndex];
     burstHearts($lbLoveBtn);
     /* Bounce animation on button */
     $lbLoveBtn.style.transform = 'scale(1.22)';
-    setTimeout(()=>{ $lbLoveBtn.style.transform=''; }, 300);
+    TIMERS.lbBounce = setTimeout(()=>{ $lbLoveBtn.style.transform=''; }, 300);
     playTone(880,'sine',.08,.16,.005,.07);
     setTimeout(()=>playTone(1100,'sine',.07,.12,.005,.06),80);
   });
@@ -2997,6 +3049,7 @@ function sfxEnvelopeOpen(){
 }
 
 function renderLetter(){
+  clearTimers(TIMERS.envelope);
   const $envBox = document.getElementById('envelope-box');
   const $wrap   = document.getElementById('letter-paper-wrap');
   const $sign   = document.getElementById('letter-sign-wrap');
@@ -3018,6 +3071,7 @@ function renderLetter(){
   }
   if($sign) $sign.classList.remove('revealed');
 
+  const age = calcAge(CONFIG.birthdate);
   $sal.textContent   = CONFIG.letter.salutation;
   $close.textContent = CONFIG.letter.closing;
   $send.textContent  = CONFIG.letter.sender;
@@ -3026,13 +3080,14 @@ function renderLetter(){
   CONFIG.letter.body.forEach((text)=>{
     const p = document.createElement('p');
     p.className = 'letter-para';
-    p.textContent = text;
+    p.textContent = text.replace('{age}', String(age));
     $body.appendChild(p);
   });
 }
 
 function openEnvelope(){
   if(STATE.envelopeOpen) return;
+  clearTimers(TIMERS.envelope);
   STATE.envelopeOpen = true;
 
   const $envBox  = document.getElementById('envelope-box');
@@ -3047,35 +3102,37 @@ function openEnvelope(){
   if($seal){
     const r = $seal.getBoundingClientRect();
     spawnParticles(r.left + r.width/2, r.top + r.height/2);
-    setTimeout(()=>spawnParticles(r.left + r.width/2, r.top + r.height/2), 140);
+    TIMERS.envelope.push(setTimeout(()=>spawnParticles(r.left + r.width/2, r.top + r.height/2), 140));
   }
 
   $envBox.classList.add('is-open');
   $envBox.setAttribute('aria-expanded','true');
 
   /* Slide letter out & expand cleanly after flap opens */
-  setTimeout(()=>{
+  TIMERS.envelope.push(setTimeout(()=>{
     $envBox.classList.add('is-hidden');
     $wrap.classList.add('visible');
     $wrap.setAttribute('aria-hidden','false');
 
     requestAnimationFrame(()=>{
       requestAnimationFrame(()=>{
+        if(!STATE.envelopeOpen) return;
         $wrap.classList.add('open');
         /* Stagger gentle reveal for paragraphs & signature */
         $paras.forEach((p, idx)=>{
-          setTimeout(()=>p.classList.add('revealed'), 220 + idx * 170);
+          TIMERS.envelope.push(setTimeout(()=>p.classList.add('revealed'), 220 + idx * 170));
         });
-        setTimeout(()=>{
+        TIMERS.envelope.push(setTimeout(()=>{
           if($sign) $sign.classList.add('revealed');
-        }, 220 + $paras.length * 170 + 80);
+        }, 220 + $paras.length * 170 + 80));
       });
     });
-  }, 520);
+  }, 520));
 }
 
 function closeEnvelope(){
   if(!STATE.envelopeOpen) return;
+  clearTimers(TIMERS.envelope);
   STATE.envelopeOpen = false;
 
   const $envBox = document.getElementById('envelope-box');
@@ -3090,18 +3147,19 @@ function closeEnvelope(){
   if($sign) $sign.classList.remove('revealed');
   $wrap.classList.remove('open');
 
-  setTimeout(()=>{
+  TIMERS.envelope.push(setTimeout(()=>{
     $wrap.classList.remove('visible');
     $wrap.setAttribute('aria-hidden','true');
     $envBox.classList.remove('is-hidden');
 
     requestAnimationFrame(()=>{
       requestAnimationFrame(()=>{
+        if(STATE.envelopeOpen) return;
         $envBox.classList.remove('is-open');
         $envBox.setAttribute('aria-expanded','false');
       });
     });
-  }, 380);
+  }, 380));
 }
 
 function setupEnvelope(){
@@ -3195,7 +3253,7 @@ function claimCoupon(index, ticketEl){
   const rect = ticketEl.getBoundingClientRect();
   const ox = Math.min(0.92, Math.max(0.08, (rect.left + rect.width/2) / window.innerWidth));
   const oy = Math.min(0.92, Math.max(0.08, (rect.top + rect.height/2) / window.innerHeight));
-  confetti({
+  safeConfetti({
     particleCount:45,
     spread:75,
     startVelocity:26,
@@ -3327,8 +3385,9 @@ function setupSmileWidget(){
     }
     lastSmileMsgIdx = idx;
 
+    clearTimeout(TIMERS.smileBubble);
     $bubble.classList.remove('show');
-    setTimeout(()=>{
+    TIMERS.smileBubble = setTimeout(()=>{
       $bubble.textContent = msgs[idx];
       $bubble.classList.add('show');
     }, 80);
@@ -3352,7 +3411,7 @@ function setupSmileWidget(){
       const rect = $btn.getBoundingClientRect();
       const ox = Math.min(0.9, Math.max(0.1, (rect.left + rect.width/2)/window.innerWidth));
       const oy = Math.min(0.9, Math.max(0.1, (rect.top)/window.innerHeight));
-      confetti({
+      safeConfetti({
         particleCount: STATE.smileCount === 20 ? 130 : 75,
         spread: 95,
         startVelocity: 32,
@@ -3380,6 +3439,15 @@ function reLockApp(){
   playTone(540,'sine',.12,.14,.01,.10);
   setTimeout(()=>playTone(420,'sine',.14,.12,.01,.11), 90);
 
+  clearTimers(TIMERS.unlock);
+  clearTimers(TIMERS.cake);
+  clearTimers(TIMERS.envelope);
+  clearTimeout(TIMERS.pinCheck);
+  clearTimeout(TIMERS.pinErr);
+  clearTimeout(TIMERS.relockHide);
+  if(TIMERS.bgmRamp){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
+  if($lightbox.classList.contains('open')) closeLightbox();
+
   STATE.isUnlocked = false;
   STATE.isErroring = false;
   STATE.pinInput   = '';
@@ -3398,11 +3466,11 @@ function reLockApp(){
     });
   });
 
-  setTimeout(()=>{
+  TIMERS.relockHide = setTimeout(()=>{
     $main.classList.remove('shown','visible');
     window.scrollTo(0,0);
     $lock.style.transition = '';
-    showToast("Layar dikunci lagi~ masukkan PIN 231004 buat masuk ya! 🔒💕", 3000);
+    showToast("Layar dikunci lagi~ masukkan PIN spesialmu buat masuk ya! 🔒💕", 3000);
   }, 460);
 }
 
