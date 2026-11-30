@@ -353,17 +353,25 @@
     .hero-balloon-r{right:clamp(4px,3vw,40px);animation:balloonFloatR 3.8s ease-in-out infinite;}
 
     /* Floating badge */
+    .hero-warm-glow{
+      position:absolute; top:48%; left:50%;
+      width:min(540px,94vw); height:min(540px,94vw);
+      border-radius:50%; pointer-events:none; z-index:0;
+      background:radial-gradient(circle,rgba(255,214,165,.46) 0%,rgba(255,158,187,.24) 46%,rgba(232,213,255,.12) 66%,transparent 76%);
+      animation:breatheGlow 6.4s var(--breathe) infinite;
+      will-change:transform,opacity;
+    }
     #hero-badge{
       position:relative; overflow:hidden;
       display:inline-flex; align-items:center; justify-content:center;
       gap:8px; padding:10px 28px;
-      background:linear-gradient(135deg,var(--color-strawberry) 0%,#FF5F8A 50%,var(--color-lavender-dark) 100%);
+      background:linear-gradient(135deg,var(--color-sunset-rose) 0%,var(--color-strawberry-dark) 52%,var(--color-lavender-dark) 100%);
       border-radius:var(--radius-full);
       font-family:var(--font-heading); font-size:clamp(14px,3.5vw,18px); font-weight:700;
       color:white; letter-spacing:.4px;
-      box-shadow:0 6px 24px rgba(255,133,161,.45),0 2px 8px rgba(255,133,161,.30),inset 0 1px 0 rgba(255,255,255,.35);
+      box-shadow:0 6px 24px rgba(255,158,187,.42),0 2px 8px rgba(255,214,165,.28),inset 0 1px 0 rgba(255,253,249,.45);
       animation:badgeFloat 3s ease-in-out infinite;
-      margin-top:8px; margin-bottom:4px;
+      margin-top:8px; margin-bottom:6px;
       z-index:2;
     }
     #hero-badge::before{
@@ -372,6 +380,18 @@
       background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
       transform:translateX(-180%) skewX(-20deg);
       animation:badgeSweep 3.5s ease-in-out infinite;
+    }
+    #hero-eyebrow{
+      display:inline-flex; align-items:center; justify-content:center;
+      margin:4px 16px 8px; padding:5px 15px;
+      border-radius:var(--radius-full);
+      background:rgba(255,253,249,.78);
+      border:1px solid rgba(255,214,165,.58);
+      font-family:var(--font-accent); font-size:clamp(11.5px,3vw,13px); font-weight:700;
+      color:var(--text-secondary); text-align:center;
+      box-shadow:0 3px 12px rgba(255,158,187,.16);
+      opacity:0; animation:fadeInUp .65s var(--ease-out) .2s both;
+      z-index:2; position:relative;
     }
 
     /* Title staggered words */
@@ -388,14 +408,14 @@
       opacity:0;
       animation:wordBounceIn .65s var(--spring) both;
     }
-    .hero-word.name-word{color:var(--color-strawberry);}
+    .hero-word.name-word{color:var(--color-strawberry-dark);}
 
     /* Subtitle */
     #hero-subtitle{
       font-family:var(--font-handwrite);
-      font-size:clamp(16px,4vw,22px);
+      font-size:clamp(17px,4.2vw,22px);
       color:var(--text-secondary); text-align:center;
-      max-width:500px; padding:0 20px; line-height:1.6;
+      max-width:540px; padding:6px 20px 0; line-height:1.55;
       opacity:0; animation:fadeInUp .7s var(--ease-out) both;
       z-index:2; position:relative;
     }
@@ -442,8 +462,8 @@
       border-radius:var(--radius-full); outline:none;
       font-family:var(--font-heading); font-size:clamp(15px,4vw,18px); font-weight:700;
       color:white; position:relative; overflow:hidden;
-      background:linear-gradient(135deg,var(--color-strawberry) 0%,var(--color-strawberry-dark) 100%);
-      box-shadow:0 6px 22px rgba(255,133,161,.42),inset 0 1px 0 rgba(255,255,255,.40);
+      background:linear-gradient(135deg,var(--color-sunset-rose) 0%,var(--color-strawberry-dark) 100%);
+      box-shadow:0 6px 22px rgba(255,158,187,.42),0 2px 8px rgba(255,214,165,.22),inset 0 1px 0 rgba(255,253,249,.45);
       transition:transform var(--duration-fast) var(--spring),box-shadow var(--duration-fast) var(--spring);
       touch-action:manipulation; -webkit-tap-highlight-color:transparent;
       animation:popIn .6s var(--spring) both;
@@ -473,14 +493,14 @@
       text-align:center; line-height:1.5;
     }
 
-    /* Wish card */
+    <!-- Wish card -->
     #wish-card{
       display:none; width:100%; max-width:400px;
       padding:24px 28px; text-align:center;
-      background:rgba(255,255,255,.88);
-      border:2px solid rgba(255,133,161,.30);
+      background:rgba(255,253,249,.90);
+      border:2px solid rgba(255,214,165,.55);
       border-radius:var(--radius-lg);
-      box-shadow:0 10px 36px rgba(255,133,161,.22),inset 0 1px 0 rgba(255,255,255,.95);
+      box-shadow:0 10px 36px rgba(255,158,187,.24),0 4px 14px rgba(255,214,165,.20),inset 0 1px 0 rgba(255,253,249,.95);
       backdrop-filter:blur(16px);
     }
     #wish-card.show{display:block;animation:wishCardPop .65s var(--spring) both;}
@@ -1674,6 +1694,7 @@
        § HERO SECTION
   ═══════════════════════════════════════════════════════ -->
   <section id="section-hero" aria-label="Hero Ulang Tahun">
+    <div class="hero-warm-glow" aria-hidden="true"></div>
 
     <!-- Bunting / Pita gantung dekorasi SVG -->
     <svg id="hero-bunting" viewBox="0 0 900 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
@@ -1732,6 +1753,9 @@
     <div id="hero-badge" aria-label="Happy 22nd Birthday badge">
       🎀 <span id="hero-badge-text">Happy 22nd Birthday</span> 🎀
     </div>
+
+    <!-- Poetic opening line -->
+    <p id="hero-eyebrow"></p>
 
     <!-- Staggered title -->
     <h1 id="hero-title" aria-label="Happy Birthday Selma Trisfa Oktaviani"></h1>
@@ -2152,9 +2176,10 @@ const CONFIG = {
   /* ── Hero Section ───────────────────────────────────── */
   hero: {
     badgeText   : "Happy {ageOrdinal} Birthday",
-    titleWords  : ["Happy","Birthday,","Selma","Trisfa","Oktaviani!","🎂✨"],
+    openingLine : "Semua tentangmu layak dirayakan dengan hangat hari ini 🕯️🌷",
+    titleWords  : ["Happy","Birthday,","Selma","Trisfa","Oktaviani!","🎂🌷✨"],
     nameWords   : ["Selma","Trisfa","Oktaviani!"], // Kata yang diberi warna rose hangat
-    subtitle    : "Hari ini seluruh dunia ikut merayakan hangatnya hadirmu, sama seperti senyummu yang selalu bikin hariku pulang 🌸🕯️"
+    subtitle    : "Kehadiranmu selalu menjadi alasan terhangat untuk bersyukur — semoga kamu selalu merasa dicintai, dipeluk bahagia, dan dirayakan setiap hari 🌸🕯️💕"
   },
 
   /* ── Kutipan Puitis & Rasa Syukur (Vibe: Semua Aku Dirayakan) ── */
@@ -2375,6 +2400,7 @@ const $clueClose   = document.getElementById('clue-close');
 const $clueBtn     = document.getElementById('ls-clue-btn');
 const $toastWrap   = document.getElementById('toast-wrap');
 const $heroTitle   = document.getElementById('hero-title');
+const $heroEyebrow = document.getElementById('hero-eyebrow');
 const $heroSubtitle= document.getElementById('hero-subtitle');
 const $heroBadge   = document.getElementById('hero-badge-text');
 const $blowBtn     = document.getElementById('blow-btn');
@@ -2479,9 +2505,16 @@ function setupMusicPlayer(){
   function togglePlay(){
     if(STATE.isPlaying){$audio.pause();setPlaying(false);}
     else{
-      $audio.play().then(()=>setPlaying(true)).catch(()=>{
-        if(audioMissing) showToast(`File musik "${src}" belum ditemukan di folder yang sama 🎵`, 2600);
-      });
+      try{
+        const p=$audio.play();
+        if(p && typeof p.then==='function'){
+          p.then(()=>setPlaying(true)).catch(()=>{
+            if(audioMissing) showToast(`File musik "${src}" belum ditemukan di folder yang sama 🎵`, 2600);
+          });
+        }
+      }catch(e){
+        showToast(`Pemutar audio belum siap di browser ini 🎵`, 2600);
+      }
     }
   }
   $playerBtn.addEventListener('click',e=>{e.stopPropagation();togglePlay();});
@@ -2494,24 +2527,31 @@ function setupMusicPlayer(){
 function fadeInBGM(){
   if(STATE.isPlaying) return;
   if(TIMERS.bgmRamp){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
-  $audio.volume=0;
-  $audio.play().then(()=>{
-    STATE.isPlaying=true;
-    $playerBtn.textContent="⏸";
-    $playerBtn.setAttribute('aria-label','Pause musik');
-    $playerDisc.classList.add('spinning');
-    $playerEq.classList.remove('paused');
-    // Ramp volume 0→1 over 2 seconds
-    let v=0, step=0.05;
-    TIMERS.bgmRamp=setInterval(()=>{
-      if($audio.paused){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; return; }
-      v=Math.min(1,v+step);
-      $audio.volume=v;
-      if(v>=1){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
-    },100);
-  }).catch(()=>{
-    // Audio not available or blocked — graceful silent fail
-  });
+  try{
+    $audio.volume=0;
+    const playPromise=$audio.play();
+    if(playPromise && typeof playPromise.then==='function'){
+      playPromise.then(()=>{
+        STATE.isPlaying=true;
+        $playerBtn.textContent="⏸";
+        $playerBtn.setAttribute('aria-label','Pause musik');
+        $playerDisc.classList.add('spinning');
+        $playerEq.classList.remove('paused');
+        // Ramp volume 0→1 over 2 seconds
+        let v=0, step=0.05;
+        TIMERS.bgmRamp=setInterval(()=>{
+          if($audio.paused){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; return; }
+          v=Math.min(1,v+step);
+          $audio.volume=v;
+          if(v>=1){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
+        },100);
+      }).catch(()=>{
+        // Audio not available or blocked — graceful silent fail
+      });
+    }
+  }catch(e){
+    // Fallback aman jika file audio tidak ada / diblokir browser
+  }
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2760,6 +2800,9 @@ function buildHeroSection(){
     .replace('{ageOrdinal}', ordinalAge(age))
     .replace('{age}', String(age));
 
+  /* Poetic opening line */
+  if($heroEyebrow && CONFIG.hero.openingLine) $heroEyebrow.textContent = CONFIG.hero.openingLine;
+
   /* Staggered title words */
   if($heroTitle){
     $heroTitle.innerHTML='';
@@ -2802,6 +2845,22 @@ function spawnSmokePuff(cxPct, cyPct){
   setTimeout(()=>puff.remove(), 1600);
 }
 
+function spawnCakeStickers(){
+  if(!$cakeWrap) return;
+  const r=$cakeWrap.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height*0.38;
+  const stickers=["🎂","🌷","🕯️","💖","✨","🍓","🌸","🥳"];
+  for(let i=0;i<10;i++){
+    const el=document.createElement('span');
+    el.className='smile-float-el';
+    el.textContent=stickers[i%stickers.length];
+    const spread=(i/9-0.5)*220+(Math.random()*28-14);
+    el.style.cssText=`left:${cx}px;top:${cy}px;--sx:${spread*0.45}px;--sx2:${spread}px;--sr:${Math.round(Math.random()*24-12)}deg;--sr2:${Math.round(Math.random()*40-20)}deg;font-size:${19+Math.random()*9}px;animation-delay:${i*45}ms;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1550+i*45);
+  }
+}
+
 function blowCandles(){
   if(!STATE.candlesLit) return;
   clearTimers(TIMERS.cake);
@@ -2835,6 +2894,7 @@ function blowCandles(){
   /* After all blown (600ms + buffer) */
   TIMERS.cake.push(setTimeout(()=>{
     confettiSequence(TIMERS.cake);
+    spawnCakeStickers();
     sfxWish();
     showToast(`🥳 Semoga semua wish-mu terkabul ya ${CONFIG.nickname}! 💖`,4000);
 
