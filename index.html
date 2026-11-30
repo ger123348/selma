@@ -1429,7 +1429,7 @@
 <div id="music-player" role="region" aria-label="Music Player" title="Klik untuk play/pause musik">
   <div id="player-disc" aria-hidden="true">🎵</div>
   <div id="player-info">
-    <span id="player-title">BGM ♪ Selma's Day</span>
+    <span id="player-title">Semua Aku Dirayakan ♪</span>
     <div id="player-eq" class="paused" aria-hidden="true">
       <div class="eq-bar"></div><div class="eq-bar"></div>
       <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
@@ -1971,7 +1971,7 @@
   </footer>
 </main>
 
-<audio id="bg-audio" loop preload="none"></audio>
+<audio id="bg-audio" loop preload="metadata"></audio>
 
 <!-- ══════════════════════════════════════════════════════════
      JAVASCRIPT
@@ -1986,9 +1986,10 @@ const CONFIG = {
   fullName : "Selma Trisfa Oktaviani", // Nama lengkap di Hero & Footer
   nickname : "Selma",                  // Nama panggilan manis
   birthdate: "2004-10-23",             // Tanggal lahir (YYYY-MM-DD)
-  pin      : "231004",                 // PIN 6 digit (DDMMYY: 23 Oktober 2004)
-  audioSrc : "bgm.mp3",                // Path file musik latar (taruh satu folder)
-  bgm      : "bgm.mp3",                // Alias musik latar (prioritas utama)
+  pin       : "231004",                 // PIN 6 digit (DDMMYY: 23 Oktober 2004)
+  audioSrc  : "semua aku dirayakan.mp3",// Path file musik latar (taruh satu folder)
+  bgm       : "semua aku dirayakan.mp3",// Alias musik latar (prioritas utama)
+  musicTitle: "Semua Aku Dirayakan ♪",  // Judul lagu di player pojok kanan atas
 
   /* ── Hero Section ───────────────────────────────────── */
   hero: {
@@ -2236,6 +2237,8 @@ document.addEventListener('click',e=>{
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function setupMusicPlayer(){
   const src=CONFIG.bgm||CONFIG.audioSrc;
+  const titleEl=document.getElementById('player-title');
+  if(titleEl && CONFIG.musicTitle) titleEl.textContent=CONFIG.musicTitle;
   if(src) $audio.src=src;
   let audioMissing=false;
   $audio.addEventListener('error',()=>{ audioMissing=true; });
@@ -2250,7 +2253,7 @@ function setupMusicPlayer(){
     if(STATE.isPlaying){$audio.pause();setPlaying(false);}
     else{
       $audio.play().then(()=>setPlaying(true)).catch(()=>{
-        if(audioMissing) showToast("Taruh file bgm.mp3 di folder yang sama untuk musik latar ya 🎵", 2600);
+        if(audioMissing) showToast(`File musik "${src}" belum ditemukan di folder yang sama 🎵`, 2600);
       });
     }
   }
