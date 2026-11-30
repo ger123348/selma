@@ -7,26 +7,26 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     /* ════════════════════════════════════════════════════
-       0. DESIGN TOKENS
+       0. DESIGN TOKENS — Warm Candlelight, Sunset Rose & Strawberry Cream
     ════════════════════════════════════════════════════ */
     :root{
-      --bg-gradient-start:#FFF5F8; --bg-gradient-mid:#FFFDF7; --bg-gradient-end:#F5F0FF;
-      --color-strawberry:#FF85A1; --color-blush:#FFD6E0; --color-peach:#FFE5D9;
-      --color-lavender:#E2D4F0; --color-mint:#D8F3DC; --color-cream:#FFF9F5;
-      --color-strawberry-dark:#E8607D; --color-strawberry-soft:#FFAEC2;
-      --color-peach-dark:#FFBFA3; --color-lavender-dark:#C4A8E0;
-      --text-primary:#5C4046; --text-secondary:#8B6670; --text-soft:#B89AA0; --text-white:#FFFFFF;
-      --glass-bg:rgba(255,255,255,.60); --glass-border:rgba(255,255,255,.80);
-      --glass-shadow:0 8px 32px rgba(255,133,161,.18);
-      --clay-shadow:0 6px 24px rgba(255,133,161,.22),0 2px 8px rgba(255,133,161,.14),inset 0 1px 0 rgba(255,255,255,.90);
-      --radius-sm:14px; --radius-md:24px; --radius-lg:32px; --radius-xl:48px; --radius-full:9999px;
-      --spring:cubic-bezier(0.34,1.56,0.64,1); --ease-out:cubic-bezier(0.22,1,0.36,1);
+      --bg-gradient-start:#FFF7F2; --bg-gradient-mid:#FFEAF0; --bg-gradient-end:#F8F2FF;
+      --color-candlelight:#FFD6A5; --color-sunset-rose:#FF9EBB; --color-lavender:#E8D5FF; --color-cream:#FFFDF9;
+      --color-strawberry:#FF8AA9; --color-blush:#FFE4EC; --color-peach:#FFE6CE; --color-mint:#DDF4E4;
+      --color-strawberry-dark:#E06082; --color-strawberry-soft:#FF9EBB;
+      --color-peach-dark:#FFCB9A; --color-lavender-dark:#C9AEEB;
+      --text-primary:#4E383D; --text-secondary:#7C5D64; --text-soft:#A88B92; --text-white:#FFFDF9;
+      --glass-bg:rgba(255,253,249,.68); --glass-border:rgba(255,253,249,.86);
+      --glass-shadow:0 10px 36px rgba(255,158,187,.20),0 4px 16px rgba(255,214,165,.18);
+      --clay-shadow:0 8px 26px rgba(255,158,187,.22),0 3px 10px rgba(255,214,165,.16),inset 0 1.5px 0 rgba(255,253,249,.95);
+      --radius-sm:16px; --radius-md:24px; --radius-lg:32px; --radius-xl:48px; --radius-full:9999px;
+      --spring:cubic-bezier(0.34,1.56,0.64,1); --ease-out:cubic-bezier(0.22,1,0.36,1); --breathe:ease-in-out;
       --duration-fast:.22s; --duration-normal:.42s; --duration-slow:.72s;
-      --font-heading:'Fredoka',sans-serif; --font-body:'Quicksand',sans-serif; --font-handwrite:'Caveat',cursive;
+      --font-heading:'Fredoka','Quicksand',sans-serif; --font-body:'Plus Jakarta Sans','Quicksand',sans-serif; --font-accent:'Quicksand',sans-serif; --font-handwrite:'Caveat',cursive;
       --z-ambient:0; --z-bg:1; --z-content:10; --z-modal:100; --z-player:200; --z-top:999;
     }
 
@@ -172,15 +172,27 @@
       50%    {transform:translateY(10px);}
     }
 
+    /* Ambient warm fireflies & breathing candlelight glow */
+    @keyframes fireflyDrift{
+      0%,100%{opacity:.22;transform:translate3d(0,0,0) scale(.85);}
+      35%{opacity:.82;transform:translate3d(10px,-18px,0) scale(1.25);}
+      70%{opacity:.48;transform:translate3d(-8px,-30px,0) scale(1);}
+    }
+    @keyframes breatheGlow{
+      0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.96);}
+      50%{opacity:.82;transform:translate(-50%,-50%) scale(1.08);}
+    }
+
     /* ════════════════════════════════════════════════════
        5. AMBIENT LAYER
     ════════════════════════════════════════════════════ */
     #ambient-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:var(--z-ambient);}
     .ambient-el{position:absolute;pointer-events:none;user-select:none;font-style:normal;}
-    .amb-cloud{font-size:clamp(28px,4vw,56px);opacity:.45;animation:cloudFloat linear infinite;white-space:nowrap;}
+    .amb-cloud{font-size:clamp(26px,4vw,52px);opacity:.42;animation:cloudFloat linear infinite;white-space:nowrap;}
     .amb-star{font-size:clamp(14px,2vw,24px);opacity:.6;animation:twinkle ease-in-out infinite;}
     .amb-heart{font-size:clamp(12px,1.6vw,20px);opacity:.55;animation:floatUpDown ease-in-out infinite;}
-    .amb-blob{border-radius:50%;opacity:.08;animation:softDrift ease-in-out infinite;filter:blur(40px);}
+    .amb-blob{border-radius:50%;opacity:.12;animation:softDrift ease-in-out infinite;filter:blur(42px);}
+    .amb-firefly{border-radius:50%;box-shadow:0 0 12px 3px currentColor;animation:fireflyDrift ease-in-out infinite;will-change:transform,opacity;}
 
     /* ════════════════════════════════════════════════════
        6. CLICK PARTICLES
@@ -238,9 +250,9 @@
     /* ════════════════════════════════════════════════════
        9. LOCK SCREEN (Step 2 styles preserved)
     ════════════════════════════════════════════════════ */
-    #lock-screen{position:fixed;inset:0;z-index:var(--z-modal);display:flex;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden;background:linear-gradient(160deg,#FFF0F5 0%,#FFF8FC 35%,#FAF0FF 65%,#FFF5F0 100%);transition:opacity .2s;}
+    #lock-screen{position:fixed;inset:0;z-index:var(--z-modal);display:flex;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden;background:linear-gradient(160deg,#FFF7F2 0%,#FFEAF0 42%,#F8F2FF 78%,#FFFDF9 100%);transition:opacity .2s;}
     #lock-screen.lock-exit{animation:curtainUp .75s var(--ease-out) forwards;pointer-events:none;}
-    #ls-statusbar{position:sticky;top:0;left:0;right:0;width:100%;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 20px 8px;background:rgba(255,240,245,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,133,161,.12);}
+    #ls-statusbar{position:sticky;top:0;left:0;right:0;width:100%;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 20px 8px;background:rgba(255,247,242,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,158,187,.16);}
     .sb-left{display:flex;align-items:center;gap:5px;}
     .sb-signal{display:flex;align-items:flex-end;gap:1.5px;height:14px;}
     .sb-bar{width:3px;border-radius:1px;background:var(--color-strawberry);}
@@ -487,6 +499,106 @@
       will-change:transform;
     }
     #scroll-arrow span:last-child{font-size:22px;line-height:1;}
+
+    /* ════════════════════════════════════════════════════
+       13B. POETIC GRATITUDE SECTION ("Semua Aku Dirayakan")
+    ════════════════════════════════════════════════════ */
+    #section-gratitude{
+      width:100%; max-width:740px; margin:8px auto 0;
+      padding:36px 20px 12px;
+    }
+    #gratitude-card{
+      position:relative; overflow:hidden;
+      border-radius:var(--radius-lg);
+      padding:34px 28px 30px;
+      text-align:center;
+      background:linear-gradient(155deg,rgba(255,253,249,.86) 0%,rgba(255,234,240,.72) 55%,rgba(248,242,255,.78) 100%);
+      border:1.5px solid rgba(255,253,249,.92);
+      box-shadow:var(--glass-shadow);
+    }
+    .grat-candle-glow{
+      position:absolute; top:48%; left:50%;
+      width:320px; height:320px; border-radius:50%;
+      background:radial-gradient(circle,rgba(255,214,165,.42) 0%,rgba(255,158,187,.22) 45%,transparent 72%);
+      pointer-events:none; z-index:0;
+      animation:breatheGlow 5.8s var(--breathe) infinite;
+      will-change:transform,opacity;
+    }
+    .grat-inner{ position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
+    .grat-badge{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 15px; border-radius:var(--radius-full);
+      background:linear-gradient(135deg,rgba(255,214,165,.45),rgba(255,158,187,.32));
+      border:1px solid rgba(255,253,249,.90);
+      font-family:var(--font-accent); font-size:12px; font-weight:700;
+      color:var(--text-primary); letter-spacing:.3px;
+      margin-bottom:12px;
+    }
+    .grat-title{
+      font-family:var(--font-heading);
+      font-size:clamp(22px,5.4vw,32px); font-weight:700;
+      color:var(--text-primary); line-height:1.22;
+    }
+    .grat-sub{
+      font-family:var(--font-body);
+      font-size:clamp(13px,3.2vw,14.5px); font-weight:500;
+      color:var(--text-secondary); margin-top:6px; max-width:600px; line-height:1.6;
+    }
+    #gratitude-quote-wrap{
+      width:100%; margin:22px 0 20px;
+      padding:22px 20px 20px;
+      border-radius:var(--radius-md);
+      background:rgba(255,253,249,.76);
+      border:1.5px solid rgba(255,214,165,.48);
+      box-shadow:var(--clay-shadow);
+      transition:opacity .28s var(--breathe), transform .36s var(--spring);
+      will-change:transform,opacity;
+    }
+    #gratitude-quote-wrap.switching{ opacity:0; transform:translateY(8px) scale(.98); }
+    .grat-tag{
+      display:inline-block;
+      font-family:var(--font-accent); font-size:11.5px; font-weight:700;
+      color:var(--color-strawberry-dark); letter-spacing:.4px;
+      margin-bottom:10px;
+    }
+    .grat-quote{
+      font-family:var(--font-handwrite);
+      font-size:clamp(22px,5.5vw,30px); font-weight:600;
+      color:var(--text-primary); line-height:1.38;
+      margin:0 auto; max-width:560px;
+    }
+    .grat-note{
+      font-family:var(--font-body);
+      font-size:clamp(12.5px,3.2vw,14px); font-weight:500;
+      color:var(--text-secondary); line-height:1.65;
+      margin:12px auto 0; max-width:500px;
+    }
+    .grat-controls{
+      display:flex; flex-direction:column; align-items:center; gap:12px;
+    }
+    .grat-dots{ display:flex; align-items:center; gap:8px; }
+    .grat-dot{
+      width:9px; height:9px; border-radius:var(--radius-full); border:none; padding:0;
+      background:rgba(168,139,146,.35); cursor:pointer;
+      transition:width .35s var(--spring), background .3s var(--breathe), transform .25s var(--spring);
+      touch-action:manipulation;
+    }
+    .grat-dot.active{
+      width:26px;
+      background:linear-gradient(90deg,var(--color-candlelight),var(--color-sunset-rose));
+    }
+    #gratitude-next-btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:11px 22px; border-radius:var(--radius-full);
+      border:1.5px solid rgba(255,253,249,.95);
+      background:linear-gradient(135deg,#FFD6A5 0%,#FF9EBB 100%);
+      color:#4E383D; font-family:var(--font-heading); font-size:14px; font-weight:600;
+      cursor:pointer; box-shadow:var(--clay-shadow);
+      transition:transform var(--duration-fast) var(--spring), box-shadow .25s var(--breathe);
+      touch-action:manipulation;
+    }
+    #gratitude-next-btn:hover{ transform:translateY(-3px) scale(1.04); }
+    #gratitude-next-btn:active{ transform:scale(0.95); }
 
     /* ════════════════════════════════════════════════════
        14. GALLERY SECTION
@@ -1409,7 +1521,10 @@
       #pin-pad{max-width:238px;gap:8px;}
       #section-hero{padding-top:48px;}
       .hero-balloon{top:96px;}
-      #section-gallery,#section-letter,#section-wishes,#section-coupons,#section-smile{scroll-margin-top:54px;}
+      #section-gratitude{padding:24px 16px 8px;}
+      #gratitude-card{padding:24px 16px 22px;border-radius:var(--radius-md);}
+      #gratitude-quote-wrap{padding:18px 14px 16px;}
+      #section-gratitude,#section-gallery,#section-letter,#section-wishes,#section-coupons,#section-smile{scroll-margin-top:54px;}
     }
 
     /* ════════════════════════════════════════════════════
@@ -1786,6 +1901,31 @@
 
   </section><!-- /#section-hero -->
 
+  <!-- § POETIC GRATITUDE SECTION ("Semua Aku Dirayakan" vibe) -->
+  <section id="section-gratitude" aria-label="Ruang Syukur dan Kutipan Hangat">
+    <div id="gratitude-card" class="glass-card">
+      <div class="grat-candle-glow" aria-hidden="true"></div>
+      <div class="grat-inner">
+        <span id="gratitude-badge" class="grat-badge">🕯️ Ruang Syukur &amp; Perayaan Kecil</span>
+        <h2 id="gratitude-title" class="grat-title">Semua Tentangmu Layak Dirayakan</h2>
+        <p id="gratitude-sub" class="grat-sub">Hangat, pelan, dan penuh terima kasih karena kamu pernah hadir di hidupku 🌷</p>
+
+        <div id="gratitude-quote-wrap">
+          <span id="gratitude-tag" class="grat-tag">🕯️ Kehadiranmu • 1/4</span>
+          <blockquote id="gratitude-quote" class="grat-quote"></blockquote>
+          <p id="gratitude-note" class="grat-note"></p>
+        </div>
+
+        <div class="grat-controls">
+          <div id="gratitude-dots" class="grat-dots" role="tablist" aria-label="Pilih kutipan"></div>
+          <button id="gratitude-next-btn" type="button" aria-label="Baca kutipan syukur berikutnya">
+            ✨ Baca Kutipan Lainnya
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- § GALLERY SECTION — rendered by JS -->
   <section id="section-gallery" aria-label="Galeri Foto Selma">
     <div class="gallery-header">
@@ -1987,24 +2127,64 @@
    ★  CONFIG BLOCK — Edit semua data pribadi di sini ★
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 const CONFIG = {
-  /* ── Identitas & Keamanan ───────────────────────────── */
+  /* ── Identitas, Keamanan & Audio Latar ──────────────────
+     - Ubah nama lengkap, panggilan, tanggal lahir, atau PIN di sini.
+     - Audio default bisa diganti ke "bgm.mp3" atau file MP3 satu folder
+       dengan index.html (saat ini aktif: "semua aku dirayakan.mp3").
+  ─────────────────────────────────────────────────────── */
   fullName : "Selma Trisfa Oktaviani", // Nama lengkap di Hero & Footer
   nickname : "Selma",                  // Nama panggilan manis
   birthdate: "2004-10-23",             // Tanggal lahir (YYYY-MM-DD)
   pin       : "231004",                 // PIN 6 digit (DDMMYY: 23 Oktober 2004)
-  audioSrc  : "semua aku dirayakan.mp3",// Path file musik latar (taruh satu folder)
-  bgm       : "semua aku dirayakan.mp3",// Alias musik latar (prioritas utama)
-  musicTitle: "Semua Aku Dirayakan ♪",  // Judul lagu di player pojok kanan atas
+  audioSrc  : "semua aku dirayakan.mp3",// Path audio fallback (contoh: "bgm.mp3")
+  bgm       : "semua aku dirayakan.mp3",// Path audio utama (contoh: "bgm.mp3")
+  musicTitle: "Semua Aku Dirayakan ♪",  // Judul lagu di floating player
 
   /* ── Hero Section ───────────────────────────────────── */
   hero: {
-    badgeText   : "Happy 22nd Birthday",
+    badgeText   : "Happy {ageOrdinal} Birthday",
     titleWords  : ["Happy","Birthday,","Selma","Trisfa","Oktaviani!","🎂✨"],
-    nameWords   : ["Selma","Trisfa","Oktaviani!"], // Kata yang diberi warna pink
-    subtitle    : "Semoga hari ini seindah senyummu yang manis dan sehangat cinta yang kamu bawa setiap hari 🌸💕"
+    nameWords   : ["Selma","Trisfa","Oktaviani!"], // Kata yang diberi warna rose hangat
+    subtitle    : "Hari ini seluruh dunia ikut merayakan hangatnya hadirmu, sama seperti senyummu yang selalu bikin hariku pulang 🌸🕯️"
   },
 
-  /* ── 5 Foto Galeri Polaroid + Secret Note ───────────── */
+  /* ── Kutipan Puitis & Rasa Syukur (Vibe: Semua Aku Dirayakan) ── */
+  gratitude: {
+    badgeText: "🕯️ Ruang Syukur & Perayaan Kecil",
+    title    : "Semua Tentangmu Layak Dirayakan",
+    subtitle : "Hangat, pelan, dan penuh terima kasih karena kamu pernah hadir di hidupku 🌷",
+    quotes   : [
+      {
+        emoji     : "🕯️",
+        tag       : "Kehadiranmu",
+        line      : "Di antara riuhnya hari-hari yang melelahkan, kamu selalu jadi rumah paling tenang tempat segala resahku pulang.",
+        reflection: "Terima kasih sudah tumbuh sekuat dan selembut ini sampai usia yang baru, Selma."
+      },
+      {
+        emoji     : "🌸",
+        tag       : "Hal-Hal Kecil",
+        line      : "Bukan cuma tawa besarmu yang kusuka — cara kamu bercerita, mata yang berbinar, sampai diamnya kamu pun selalu ingin kurayakan.",
+        reflection: "Setiap bagian kecil darimu berharga dan pantas dicintai dengan utuh."
+      },
+      {
+        emoji     : "🌙",
+        tag       : "Rasa Syukur",
+        line      : "Kalau semesta memberi satu alasan untuk mengucap syukur setiap malam, jawabanku selalu sama: dipertemukan dengan kamu.",
+        reflection: "Semoga langkahmu selalu dipeluk kebahagiaan, hari ini dan seterusnya."
+      },
+      {
+        emoji     : "💛",
+        tag       : "Selamat Ulang Tahun",
+        line      : "Jangan pernah merasa kecil di dunia yang luas ini, karena di mataku semua ceritamu selalu layak diberi cahaya paling hangat.",
+        reflection: "Selamat merayakan bertambahnya usia, cantikku 💕"
+      }
+    ]
+  },
+
+  /* ── 5 Foto Galeri Polaroid + Secret Note ───────────────
+     Tip: Jika ingin pakai nama file sederhana, cukup ubah `src` menjadi
+     "selma-1.jpg" s/d "selma-5.jpg" di folder yang sama.
+  ─────────────────────────────────────────────────────── */
   photos: [
     {
       src: "foto selma/WhatsApp Image 2026-11-30 at 23.06.15.jpeg",
@@ -2126,6 +2306,7 @@ const STATE = {
   clueOpen      : false,
   candlesLit    : true,
   envelopeOpen  : false,
+  gratitudeIndex: 0,
   smileCount    : 0,
   claimedCoupons: new Set()
 };
@@ -2140,6 +2321,7 @@ const TIMERS = {
   pinErr      : null,
   clueHide    : null,
   relockHide  : null,
+  gratitude   : null,
   lbNav       : null,
   lbBounce    : null,
   smileBubble : null,
@@ -2232,18 +2414,20 @@ function updateClock(){
    AMBIENT ENGINE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function buildAmbient(){
-  const clouds=["☁️","🌤️","⛅"],stars=["✨","⭐","🌟","💫","✦","✧"],hearts=["🩷","💕","💞","🌸","🌺","🌷"];
-  const blobColors=["rgba(255,133,161,1)","rgba(226,212,240,1)","rgba(255,229,217,1)","rgba(216,243,220,1)"];
-  for(let i=0;i<5;i++){const b=document.createElement('div');const s=150+Math.random()*250;b.className='ambient-el amb-blob';b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*90}%;top:${Math.random()*90}%;background:${blobColors[i%blobColors.length]};animation-duration:${14+Math.random()*10}s;animation-delay:-${Math.random()*12}s;`;$ambientLayer.appendChild(b);}
-  for(let i=0;i<4;i++){const c=document.createElement('span');c.className='ambient-el amb-cloud';c.textContent=clouds[i%clouds.length];const d=28+Math.random()*18;c.style.cssText=`top:${5+Math.random()*60}%;animation-duration:${d}s;animation-delay:-${Math.random()*d}s;`;$ambientLayer.appendChild(c);}
-  for(let i=0;i<18;i++){const s=document.createElement('span');s.className='ambient-el amb-star';s.textContent=stars[Math.floor(Math.random()*stars.length)];s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*96}%;animation-duration:${2+Math.random()*3}s;animation-delay:-${Math.random()*3}s;font-size:${10+Math.random()*16}px;`;$ambientLayer.appendChild(s);}
-  for(let i=0;i<12;i++){const h=document.createElement('span');h.className='ambient-el amb-heart';h.textContent=hearts[Math.floor(Math.random()*hearts.length)];h.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*95}%;animation-duration:${3.5+Math.random()*4}s;animation-delay:-${Math.random()*4}s;font-size:${10+Math.random()*12}px;`;$ambientLayer.appendChild(h);}
+  const clouds=["☁️","🌸","🌷"],stars=["✨","⭐","💫","✦","✧"],hearts=["🩷","💕","💞","🫧","🌸"];
+  const blobColors=["rgba(255,214,165,1)","rgba(255,158,187,1)","rgba(232,213,255,1)","rgba(255,253,249,1)"];
+  const fireflyColors=["#FFD6A5","#FF9EBB","#E8D5FF","#FFE8C8"];
+  for(let i=0;i<5;i++){const b=document.createElement('div');const s=160+Math.random()*240;b.className='ambient-el amb-blob';b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*90}%;top:${Math.random()*90}%;background:${blobColors[i%blobColors.length]};animation-duration:${16+Math.random()*12}s;animation-delay:-${Math.random()*12}s;`;$ambientLayer.appendChild(b);}
+  for(let i=0;i<14;i++){const f=document.createElement('span');const sz=5+Math.random()*6;f.className='ambient-el amb-firefly';f.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*96}%;top:${Math.random()*96}%;background:${fireflyColors[i%fireflyColors.length]};color:${fireflyColors[i%fireflyColors.length]};animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*6}s;`;$ambientLayer.appendChild(f);}
+  for(let i=0;i<4;i++){const c=document.createElement('span');c.className='ambient-el amb-cloud';c.textContent=clouds[i%clouds.length];const d=28+Math.random()*18;c.style.cssText=`top:${6+Math.random()*58}%;animation-duration:${d}s;animation-delay:-${Math.random()*d}s;`;$ambientLayer.appendChild(c);}
+  for(let i=0;i<16;i++){const s=document.createElement('span');s.className='ambient-el amb-star';s.textContent=stars[Math.floor(Math.random()*stars.length)];s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*96}%;animation-duration:${2.6+Math.random()*3.4}s;animation-delay:-${Math.random()*3}s;font-size:${10+Math.random()*14}px;`;$ambientLayer.appendChild(s);}
+  for(let i=0;i<10;i++){const h=document.createElement('span');h.className='ambient-el amb-heart';h.textContent=hearts[Math.floor(Math.random()*hearts.length)];h.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*95}%;animation-duration:${4+Math.random()*4}s;animation-delay:-${Math.random()*4}s;font-size:${10+Math.random()*12}px;`;$ambientLayer.appendChild(h);}
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    CLICK PARTICLES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-const PARTICLE_ICONS=["✨","💕","🌸","⭐","💫","🩷","🌟","✦"];
+const PARTICLE_ICONS=["✨","💛","🩷","🌸","💫","🕯️","💕","✦"];
 function spawnParticles(x,y){
   const count=3+Math.floor(Math.random()*3);
   for(let i=0;i<count;i++){
@@ -2343,7 +2527,7 @@ function showToast(msg, duration=3200){
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    CONFETTI SEQUENCE (multi-origin)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-const CONFETTI_COLORS=['#FF85A1','#FFD6E0','#FFF0A5','#C8B6FF','#B8F2E6','#FFE5D9','#FFFFFF'];
+const CONFETTI_COLORS=['#FF9EBB','#FFD6A5','#E8D5FF','#FFFDF9','#FFC4D6','#FFE6CE','#FFF0A5'];
 function confettiSequence(bucket=null){
   const schedule = (fn, delay)=>{
     const id = setTimeout(fn, delay);
@@ -2462,6 +2646,7 @@ function unlockApp(){
           $main.classList.add('shown');
           buildHeroSection();
           initCake();
+          renderGratitude();
           renderGallery();
           renderLetter();
           renderWishes();
@@ -2550,10 +2735,18 @@ function setupMascotInteractions(){
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    HERO SECTION BUILD
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function ordinalAge(age){
+  const m100=age%100;
+  if(m100>=11&&m100<=13) return `${age}th`;
+  return `${age}`+({1:'st',2:'nd',3:'rd'}[age%10]||'th');
+}
+
 function buildHeroSection(){
   const age = calcAge(CONFIG.birthdate);
   /* Badge */
-  if($heroBadge) $heroBadge.textContent = CONFIG.hero.badgeText.replace('{age}', String(age));
+  if($heroBadge) $heroBadge.textContent = CONFIG.hero.badgeText
+    .replace('{ageOrdinal}', ordinalAge(age))
+    .replace('{age}', String(age));
 
   /* Staggered title words */
   if($heroTitle){
@@ -3445,6 +3638,7 @@ function reLockApp(){
   clearTimeout(TIMERS.pinCheck);
   clearTimeout(TIMERS.pinErr);
   clearTimeout(TIMERS.relockHide);
+  clearTimeout(TIMERS.gratitude);
   if(TIMERS.bgmRamp){ clearInterval(TIMERS.bgmRamp); TIMERS.bgmRamp=null; }
   if($lightbox.classList.contains('open')) closeLightbox();
 
@@ -3486,6 +3680,80 @@ function setupFooterRelock(){
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GRATITUDE / "SEMUA AKU DIRAYAKAN" POETIC SHOWCASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let gratitudeBound = false;
+
+function renderGratitude(animate=false){
+  const cfg = CONFIG.gratitude;
+  if(!cfg || !cfg.quotes || !cfg.quotes.length) return;
+  const $badge = document.getElementById('gratitude-badge');
+  const $title = document.getElementById('gratitude-title');
+  const $sub   = document.getElementById('gratitude-sub');
+  const $body  = document.getElementById('gratitude-quote-wrap');
+  const $quote = document.getElementById('gratitude-quote');
+  const $note  = document.getElementById('gratitude-note');
+  const $tag   = document.getElementById('gratitude-tag');
+  const $dots  = document.getElementById('gratitude-dots');
+  if(!$quote || !$note || !$dots) return;
+
+  if($badge) $badge.textContent = cfg.badgeText;
+  if($title) $title.textContent = cfg.title;
+  if($sub)   $sub.textContent   = cfg.subtitle;
+
+  const idx = ((STATE.gratitudeIndex % cfg.quotes.length) + cfg.quotes.length) % cfg.quotes.length;
+  STATE.gratitudeIndex = idx;
+  const item = cfg.quotes[idx];
+
+  const applyContent = ()=>{
+    $quote.textContent = `“${item.line}”`;
+    $note.textContent  = item.reflection;
+    if($tag) $tag.textContent = `${item.emoji} ${item.tag} • ${idx + 1}/${cfg.quotes.length}`;
+    $dots.innerHTML = '';
+    cfg.quotes.forEach((_, i)=>{
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'grat-dot' + (i === idx ? ' active' : '');
+      dot.setAttribute('aria-label', `Kutipan syukur ke-${i+1}`);
+      dot.addEventListener('click', e=>{
+        e.stopPropagation();
+        if(STATE.gratitudeIndex === i) return;
+        STATE.gratitudeIndex = i;
+        playTone(698 + i * 45, 'sine', .12, .12, .01, .10);
+        renderGratitude(true);
+      });
+      $dots.appendChild(dot);
+    });
+  };
+
+  if(animate && $body){
+    clearTimeout(TIMERS.gratitude);
+    $body.classList.add('switching');
+    TIMERS.gratitude = setTimeout(()=>{
+      applyContent();
+      $body.classList.remove('switching');
+    }, 240);
+  }else{
+    applyContent();
+  }
+}
+
+function setupGratitude(){
+  if(gratitudeBound) return;
+  gratitudeBound = true;
+  const $next = document.getElementById('gratitude-next-btn');
+  if(!$next) return;
+  $next.addEventListener('click', e=>{
+    e.stopPropagation();
+    const total = (CONFIG.gratitude && CONFIG.gratitude.quotes) ? CONFIG.gratitude.quotes.length : 1;
+    STATE.gratitudeIndex = (STATE.gratitudeIndex + 1) % total;
+    playTone(659, 'sine', .13, .13, .01, .11);
+    setTimeout(()=>playTone(880, 'sine', .14, .11, .01, .11), 70);
+    renderGratitude(true);
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    HELPERS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function calcAge(d){
@@ -3507,6 +3775,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   setupMascotInteractions();
   setupLightbox();
   setupEnvelope();
+  setupGratitude();
   setupSmileWidget();
   setupFooterRelock();
   mascotSetState('idle');
