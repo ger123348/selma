@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="lock-active">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -41,7 +41,7 @@
       background:linear-gradient(145deg,var(--bg-gradient-start) 0%,var(--bg-gradient-mid) 50%,var(--bg-gradient-end) 100%);
       background-attachment:fixed; position:relative;
     }
-    body.lock-active{overflow:hidden;}
+    html.lock-active,body.lock-active{overflow:hidden;height:100%;overscroll-behavior:none;}
     body::before{
       content:''; position:fixed; inset:0;
       background-image:radial-gradient(circle,rgba(255,133,161,.09) 1.5px,transparent 1.5px),
@@ -269,7 +269,8 @@
     #ls-clock-wrap{text-align:center;}
     #ls-clock-big{font-family:var(--font-heading);font-size:clamp(56px,16vw,80px);font-weight:700;color:var(--text-primary);line-height:1;letter-spacing:-1px;text-shadow:0 2px 16px rgba(255,133,161,.22);}
     #ls-date-label{font-family:var(--font-handwrite);font-size:clamp(14px,4vw,18px);color:var(--color-strawberry-dark);margin-top:4px;letter-spacing:.3px;}
-    #ls-mascot-wrap{position:relative;display:flex;justify-content:center;align-items:center;cursor:default;user-select:none;margin-top:26px;}
+    #ls-greeting{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:4px 12px;border-radius:var(--radius-full);background:rgba(255,253,249,.74);border:1px solid rgba(255,214,165,.48);font-family:var(--font-body);font-size:clamp(11.5px,3vw,13px);font-weight:600;color:var(--text-secondary);box-shadow:0 2px 10px rgba(255,158,187,.14);}
+    #ls-mascot-wrap{position:relative;display:flex;justify-content:center;align-items:center;cursor:default;user-select:none;margin-top:20px;}
     #ls-mascot{width:clamp(100px,28vw,140px);height:auto;filter:drop-shadow(0 8px 20px rgba(255,133,161,.30));animation:mascotFloat 3s ease-in-out infinite;transition:filter .3s;}
     #ls-mascot.state-typing{animation:mascotTyping .4s ease-in-out;}
     #ls-mascot.state-error{animation:mascotError .6s ease-in-out;}
@@ -278,8 +279,8 @@
     #ls-mascot.state-success #mascot-shackle{transform:translateY(-11px) rotate(-14deg);}
     .mascot-eye{animation:blinkEye 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}
     .mascot-eye-l{animation-delay:0s;}.mascot-eye-r{animation-delay:.08s;}
-    .mascot-pupil{transition:transform .2s var(--spring);}
-    #ls-mascot.state-typing .mascot-pupil{transform:translateY(2.5px);}
+    .mascot-pupil{transition:transform .18s var(--spring);}
+    #ls-mascot.state-typing .mascot-pupil{transform:translate(var(--peek-x,0px),2.5px);}
     .mascot-blush{animation:blushPulse 2.5s ease-in-out infinite;transition:fill .25s,opacity .25s;}
     #ls-mascot.state-error .mascot-blush{fill:#FF6E93;opacity:.9;}
     #mascot-bubble{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:rgba(255,255,255,.90);border:1.5px solid rgba(255,133,161,.35);border-radius:16px 16px 16px 4px;padding:6px 14px;font-family:var(--font-handwrite);font-size:14px;color:var(--text-secondary);white-space:nowrap;box-shadow:0 4px 16px rgba(255,133,161,.18);opacity:0;pointer-events:none;transition:opacity .3s;}
@@ -311,7 +312,7 @@
     #clue-balloon{background:white;border:2px solid rgba(255,133,161,.35);border-radius:24px 24px 24px 6px;padding:18px 22px;max-width:320px;width:100%;box-shadow:0 8px 32px rgba(255,133,161,.22),0 2px 8px rgba(255,133,161,.14);font-family:var(--font-handwrite);font-size:17px;color:var(--text-secondary);text-align:center;line-height:1.6;pointer-events:all;opacity:0;transform:translateY(20px) scale(0.92);transition:opacity .35s var(--ease-out),transform .35s var(--spring);}
     #clue-balloon.show{opacity:1;transform:translateY(0) scale(1);}
     #clue-balloon .clue-title{font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--color-strawberry-dark);display:block;margin-bottom:6px;}
-    #clue-close{display:inline-block;margin-top:12px;background:var(--color-blush);border:none;cursor:pointer;border-radius:var(--radius-full);padding:6px 20px;font-family:var(--font-heading);font-size:13px;font-weight:600;color:var(--text-primary);transition:transform .2s var(--spring),background .2s;}
+    #clue-close{display:inline-block;margin-top:12px;background:var(--color-blush);border:none;cursor:pointer;border-radius:var(--radius-full);padding:6px 20px;font-family:var(--font-heading);font-size:13px;font-weight:600;color:var(--text-primary);transition:transform .2s var(--spring),background .2s;touch-action:manipulation;}
     #clue-close:hover{background:var(--color-strawberry-soft);transform:scale(1.08);}
 
     /* ════════════════════════════════════════════════════
@@ -1514,11 +1515,12 @@
       #player-disc{width:30px;height:30px;font-size:14px;}
       #player-info{min-width:54px;max-width:86px;}
       #player-btn{width:26px;height:26px;font-size:9px;}
-      #ls-body{padding:6px 18px 14px;gap:8px;}
-      #ls-clock-big{font-size:clamp(42px,12.5vw,56px);}
-      #ls-mascot-wrap{margin-top:16px;}
-      #ls-mascot{width:clamp(82px,22vw,104px);}
-      #pin-pad{max-width:238px;gap:8px;}
+      #ls-body{padding:6px 18px 14px;gap:7px;}
+      #ls-clock-big{font-size:clamp(40px,12vw,54px);}
+      #ls-greeting{font-size:11px;padding:3px 10px;}
+      #ls-mascot-wrap{margin-top:10px;}
+      #ls-mascot{width:clamp(78px,21vw,98px);}
+      #pin-pad{max-width:234px;gap:8px;}
       #section-hero{padding-top:48px;}
       .hero-balloon{top:96px;}
       #section-gratitude{padding:24px 16px 8px;}
@@ -1576,40 +1578,41 @@
     <div id="ls-clock-wrap" aria-live="polite">
       <div id="ls-clock-big">00:00</div>
       <div id="ls-date-label">✨ 23 Oktober — Selma's Day ✨</div>
+      <div id="ls-greeting">Hai Selma sayang, hari ini kamu dirayakan 🌷✨</div>
     </div>
     <div id="ls-mascot-wrap">
       <div id="mascot-bubble" aria-live="polite"></div>
       <svg id="ls-mascot" viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg" aria-label="Maskot gembok kawaii" role="img">
         <defs>
-          <radialGradient id="bodyGrad" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#FFE4EF"/><stop offset="100%" stop-color="#FFB8D0"/></radialGradient>
-          <radialGradient id="shackleGrad" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#FFC8DB"/><stop offset="100%" stop-color="#FF85A1"/></radialGradient>
-          <radialGradient id="heartGrad" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#FF9BB5"/><stop offset="100%" stop-color="#E8607D"/></radialGradient>
-          <filter id="softGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <radialGradient id="lsBodyGrad" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#FFF0EB"/><stop offset="100%" stop-color="#FFB8CE"/></radialGradient>
+          <radialGradient id="lsShackleGrad" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#FFD6A5"/><stop offset="100%" stop-color="#FF8AA9"/></radialGradient>
+          <radialGradient id="lsHeartGrad" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#FF9EBB"/><stop offset="100%" stop-color="#E06082"/></radialGradient>
+          <filter id="lsSoftGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
-        <g id="mascot-shackle" filter="url(#softGlow)">
-          <path d="M55 90 L55 55 Q55 20 80 20 Q105 20 105 55 L105 90" fill="none" stroke="url(#shackleGrad)" stroke-width="16" stroke-linecap="round"/>
+        <g id="mascot-shackle" filter="url(#lsSoftGlow)">
+          <path d="M55 90 L55 55 Q55 20 80 20 Q105 20 105 55 L105 90" fill="none" stroke="url(#lsShackleGrad)" stroke-width="16" stroke-linecap="round"/>
           <path d="M62 90 L62 57 Q62 32 80 32 Q98 32 98 57 L98 90" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-linecap="round"/>
         </g>
-        <rect id="mascot-body" x="22" y="85" width="116" height="90" rx="32" ry="32" fill="url(#bodyGrad)" filter="url(#softGlow)"/>
+        <rect id="mascot-body" x="22" y="85" width="116" height="90" rx="32" ry="32" fill="url(#lsBodyGrad)" filter="url(#lsSoftGlow)"/>
         <ellipse cx="80" cy="93" rx="38" ry="12" fill="rgba(255,255,255,0.35)"/>
         <ellipse cx="80" cy="167" rx="40" ry="8" fill="rgba(220,100,140,0.12)"/>
         <circle cx="35" cy="92" r="10" fill="#FFD6E7"/><circle cx="125" cy="92" r="10" fill="#FFD6E7"/>
         <circle cx="35" cy="90" r="6" fill="#FFB8D0"/><circle cx="125" cy="90" r="6" fill="#FFB8D0"/>
         <g id="mascot-keyhole" transform="translate(80,133)">
-          <path d="M0,-14 C-4,-20 -16,-20 -16,-9 C-16,0 0,12 0,12 C0,12 16,0 16,-9 C16,-20 4,-20 0,-14Z" fill="url(#heartGrad)" id="mascot-heart"/>
+          <path d="M0,-14 C-4,-20 -16,-20 -16,-9 C-16,0 0,12 0,12 C0,12 16,0 16,-9 C16,-20 4,-20 0,-14Z" fill="url(#lsHeartGrad)" id="mascot-heart"/>
           <ellipse cx="-5" cy="-9" rx="4" ry="2.5" fill="rgba(255,255,255,0.45)" transform="rotate(-30,-5,-9)"/>
         </g>
         <g id="eyes-normal">
           <g transform="translate(57,117)">
             <g class="mascot-eye mascot-eye-l">
-              <circle r="9" fill="white" filter="url(#softGlow)"/>
-              <g class="mascot-pupil"><circle r="6" fill="#5C4046"/><circle r="3" cy="-1" cx="1" fill="#3A2830"/><circle r="2" cx="2" cy="-2" fill="white"/></g>
+              <circle r="9" fill="white" filter="url(#lsSoftGlow)"/>
+              <g class="mascot-pupil"><circle r="6" fill="#4E383D"/><circle r="3" cy="-1" cx="1" fill="#3A2830"/><circle r="2" cx="2" cy="-2" fill="white"/></g>
             </g>
           </g>
           <g transform="translate(103,117)">
             <g class="mascot-eye mascot-eye-r">
-              <circle r="9" fill="white" filter="url(#softGlow)"/>
-              <g class="mascot-pupil"><circle r="6" fill="#5C4046"/><circle r="3" cy="-1" cx="1" fill="#3A2830"/><circle r="2" cx="2" cy="-2" fill="white"/></g>
+              <circle r="9" fill="white" filter="url(#lsSoftGlow)"/>
+              <g class="mascot-pupil"><circle r="6" fill="#4E383D"/><circle r="3" cy="-1" cx="1" fill="#3A2830"/><circle r="2" cx="2" cy="-2" fill="white"/></g>
             </g>
           </g>
         </g>
@@ -1650,7 +1653,7 @@
       <button class="pin-key" data-key="0" aria-label="0">0<span class="pin-key-sub">+</span></button>
       <button class="pin-key key-del" id="pin-del" aria-label="Hapus satu digit">⌫</button>
     </div>
-    <button id="ls-clue-btn" aria-label="Tampilkan petunjuk PIN">Lupa PIN-nya? Klik sini 🙈</button>
+    <button id="ls-clue-btn" aria-label="Tampilkan petunjuk PIN">Lupa PIN-nya? 🙈</button>
   </div>
 </section>
 
@@ -2139,6 +2142,12 @@ const CONFIG = {
   audioSrc  : "semua aku dirayakan.mp3",// Path audio fallback (contoh: "bgm.mp3")
   bgm       : "semua aku dirayakan.mp3",// Path audio utama (contoh: "bgm.mp3")
   musicTitle: "Semua Aku Dirayakan ♪",  // Judul lagu di floating player
+
+  /* ── Lock Screen Header ─────────────────────────────── */
+  lockScreen: {
+    dateLabel: "✨ 23 Oktober — Selma's Day ✨",
+    greeting : "Hai Selma sayang, hari ini kamu dirayakan 🌷✨"
+  },
 
   /* ── Hero Section ───────────────────────────────────── */
   hero: {
@@ -2638,6 +2647,7 @@ function unlockApp(){
       $lock.classList.add('lock-exit');
       TIMERS.unlock.push(setTimeout(()=>{
         $lock.style.display='none';
+        document.documentElement.classList.remove('lock-active');
         document.body.classList.remove('lock-active');
 
         /* Reveal main content */
@@ -2665,6 +2675,8 @@ function handlePinKey(key,btnEl=null){
   if(STATE.isUnlocked||STATE.isErroring) return;
   if(STATE.pinInput.length>=CONFIG.pin.length) return;
   if(btnEl){btnEl.classList.remove('pressed');void btnEl.offsetWidth;btnEl.classList.add('pressed');setTimeout(()=>btnEl.classList.remove('pressed'),350);}
+  const peekX = ['1','4','7'].includes(key) ? -3 : ['3','6','9'].includes(key) ? 3 : 0;
+  $mascot.style.setProperty('--peek-x', `${peekX}px`);
   sfxKeyPress(); sfxDot(STATE.pinInput.length); mascotSetState('typing');
   STATE.pinInput+=key; updatePinDots(false);
   if(STATE.pinInput.length===CONFIG.pin.length){
@@ -3652,6 +3664,7 @@ function reLockApp(){
   $lock.style.display = 'flex';
   $lock.style.opacity = '0';
   $lock.style.transition = 'opacity .45s var(--ease-out)';
+  document.documentElement.classList.add('lock-active');
   document.body.classList.add('lock-active');
 
   requestAnimationFrame(()=>{
@@ -3781,6 +3794,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   mascotSetState('idle');
   updateClock();
   setInterval(updateClock,10000);
+  const $dateLbl=document.getElementById('ls-date-label');
+  const $greetLbl=document.getElementById('ls-greeting');
+  if($dateLbl && CONFIG.lockScreen?.dateLabel) $dateLbl.textContent=CONFIG.lockScreen.dateLabel;
+  if($greetLbl && CONFIG.lockScreen?.greeting) $greetLbl.textContent=CONFIG.lockScreen.greeting;
+  document.documentElement.classList.add('lock-active');
   document.body.classList.add('lock-active');
 });
 </script>
