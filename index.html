@@ -217,7 +217,7 @@
     .eq-bar:nth-child(4){height:7px; animation:eqBar .7s ease-in-out .21s infinite;}
     .eq-bar:nth-child(5){height:10px;animation:eqBar .7s ease-in-out .035s infinite;}
     #player-eq.paused .eq-bar{animation-play-state:paused;transform:scaleY(0.3) !important;}
-    #player-btn{width:28px;height:28px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--color-sunset-rose),var(--color-strawberry-dark));color:white;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;touch-action:manipulation;box-shadow:0 2px 10px rgba(255,158,187,.45);transition:transform var(--duration-fast) var(--spring);animation:pulseGlow 2s ease-in-out infinite;}
+    #player-btn{width:32px;height:32px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--color-sunset-rose),var(--color-strawberry-dark));color:white;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;touch-action:manipulation;box-shadow:0 2px 10px rgba(255,158,187,.45);transition:transform var(--duration-fast) var(--spring);animation:pulseGlow 2s ease-in-out infinite;}
     #player-btn:hover{transform:scale(1.18);}
     #player-btn:active{transform:scale(0.92);}
 
@@ -269,7 +269,7 @@
     #ls-clock-big{font-family:var(--font-heading);font-size:clamp(56px,16vw,80px);font-weight:700;color:var(--text-primary);line-height:1;letter-spacing:-1px;text-shadow:0 2px 16px rgba(255,133,161,.22);}
     #ls-date-label{font-family:var(--font-handwrite);font-size:clamp(14px,4vw,18px);color:var(--color-strawberry-dark);margin-top:4px;letter-spacing:.3px;}
     #ls-greeting{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:4px 12px;border-radius:var(--radius-full);background:rgba(255,253,249,.74);border:1px solid rgba(255,214,165,.48);font-family:var(--font-body);font-size:clamp(11.5px,3vw,13px);font-weight:600;color:var(--text-secondary);box-shadow:0 2px 10px rgba(255,158,187,.14);}
-    #ls-mascot-wrap{position:relative;display:flex;justify-content:center;align-items:center;cursor:default;user-select:none;margin-top:20px;}
+    #ls-mascot-wrap{position:relative;display:flex;justify-content:center;align-items:center;cursor:pointer;touch-action:manipulation;user-select:none;margin-top:20px;-webkit-tap-highlight-color:transparent;}
     #ls-mascot{width:clamp(100px,28vw,140px);height:auto;filter:drop-shadow(0 8px 20px rgba(255,133,161,.30));animation:mascotFloat 3s ease-in-out infinite;transition:filter .3s;}
     #ls-mascot.state-typing{animation:mascotTyping .4s ease-in-out;}
     #ls-mascot.state-error{animation:mascotError .6s ease-in-out;}
@@ -308,10 +308,10 @@
     #ls-clue-btn{background:transparent;border:none;cursor:pointer;font-family:var(--font-handwrite);font-size:clamp(13px,3.5vw,15px);color:var(--text-soft);padding:8px 14px;min-height:40px;border-radius:var(--radius-full);transition:color .2s,transform .2s var(--spring);text-decoration:underline dotted rgba(255,133,161,.5);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
     #ls-clue-btn:hover{color:var(--color-strawberry);transform:scale(1.05);}
     #clue-popup{position:fixed;bottom:0;left:0;right:0;z-index:calc(var(--z-modal) + 10);display:flex;justify-content:center;align-items:flex-end;pointer-events:none;padding:0 16px 20px;}
-    #clue-balloon{background:white;border:2px solid rgba(255,133,161,.35);border-radius:24px 24px 24px 6px;padding:18px 22px;max-width:320px;width:100%;box-shadow:0 8px 32px rgba(255,133,161,.22),0 2px 8px rgba(255,133,161,.14);font-family:var(--font-handwrite);font-size:17px;color:var(--text-secondary);text-align:center;line-height:1.6;pointer-events:all;opacity:0;transform:translateY(20px) scale(0.92);transition:opacity .35s var(--ease-out),transform .35s var(--spring);}
-    #clue-balloon.show{opacity:1;transform:translateY(0) scale(1);}
+    #clue-balloon{background:white;border:2px solid rgba(255,133,161,.35);border-radius:24px 24px 24px 6px;padding:18px 22px;max-width:320px;width:100%;box-shadow:0 8px 32px rgba(255,133,161,.22),0 2px 8px rgba(255,133,161,.14);font-family:var(--font-handwrite);font-size:17px;color:var(--text-secondary);text-align:center;line-height:1.6;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(20px) scale(0.92);transition:opacity .35s var(--ease-out),transform .35s var(--spring),visibility 0s linear .35s;}
+    #clue-balloon.show{opacity:1;transform:translateY(0) scale(1);pointer-events:all;visibility:visible;transition:opacity .35s var(--ease-out),transform .35s var(--spring),visibility 0s linear 0s;}
     #clue-balloon .clue-title{font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--color-strawberry-dark);display:block;margin-bottom:6px;}
-    #clue-close{display:inline-block;margin-top:12px;background:var(--color-blush);border:none;cursor:pointer;border-radius:var(--radius-full);padding:6px 20px;font-family:var(--font-heading);font-size:13px;font-weight:600;color:var(--text-primary);transition:transform .2s var(--spring),background .2s;touch-action:manipulation;}
+    #clue-close{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:12px;background:var(--color-blush);border:none;cursor:pointer;border-radius:var(--radius-full);padding:8px 22px;font-family:var(--font-heading);font-size:13px;font-weight:600;color:var(--text-primary);transition:transform .2s var(--spring),background .2s;touch-action:manipulation;}
     #clue-close:hover{background:var(--color-strawberry-soft);transform:scale(1.08);}
 
     /* ════════════════════════════════════════════════════
@@ -598,14 +598,19 @@
     .grat-controls{
       display:flex; flex-direction:column; align-items:center; gap:12px;
     }
-    .grat-dots{ display:flex; align-items:center; gap:8px; }
+    .grat-dots{ display:flex; align-items:center; gap:4px; }
     .grat-dot{
-      width:9px; height:9px; border-radius:var(--radius-full); border:none; padding:0;
-      background:rgba(168,139,146,.35); cursor:pointer;
-      transition:width .35s var(--spring), background .3s var(--breathe), transform .25s var(--spring);
+      position:relative; min-width:28px; height:28px; border:none; padding:0 4px;
+      background:transparent; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center;
       touch-action:manipulation;
     }
-    .grat-dot.active{
+    .grat-dot::before{
+      content:''; display:block; width:9px; height:9px; border-radius:var(--radius-full);
+      background:rgba(168,139,146,.35);
+      transition:width .35s var(--spring), background .3s var(--breathe);
+    }
+    .grat-dot.active::before{
       width:26px;
       background:linear-gradient(90deg,var(--color-candlelight),var(--color-sunset-rose));
     }
@@ -789,10 +794,10 @@
       position:fixed; inset:0; z-index:calc(var(--z-modal) + 50);
       display:flex; align-items:center; justify-content:center;
       padding:16px;
-      opacity:0; pointer-events:none;
-      transition:opacity .35s var(--ease-out);
+      opacity:0; pointer-events:none; visibility:hidden;
+      transition:opacity .35s var(--ease-out), visibility 0s linear .35s;
     }
-    #lightbox.open{ opacity:1; pointer-events:all; }
+    #lightbox.open{ opacity:1; pointer-events:all; visibility:visible; transition:opacity .35s var(--ease-out), visibility 0s linear 0s; }
 
     /* Backdrop */
     #lb-backdrop{
@@ -822,7 +827,7 @@
     /* Close button */
     #lb-close{
       position:absolute; top:12px; right:14px;
-      width:36px; height:36px; border-radius:50%; border:none;
+      width:40px; height:40px; border-radius:50%; border:none;
       background:rgba(255,214,224,.70); color:var(--text-primary);
       font-size:16px; cursor:pointer; display:flex;
       align-items:center; justify-content:center;
@@ -1549,9 +1554,9 @@
       #music-player{top:10px;right:10px;padding:5px 10px 5px 5px;gap:7px;}
       body.lock-active #music-player{top:46px;right:10px;padding:4px 6px 4px 4px;gap:6px;}
       body.lock-active #player-info{display:none;}
-      #player-disc{width:30px;height:30px;font-size:14px;}
+      #player-disc{width:32px;height:32px;font-size:15px;}
       #player-info{min-width:54px;max-width:86px;}
-      #player-btn{width:26px;height:26px;font-size:9px;}
+      #player-btn{width:30px;height:30px;font-size:10px;}
       #ls-body{padding:6px 18px 14px;gap:7px;}
       #ls-clock-big{font-size:clamp(40px,12vw,54px);}
       #ls-greeting{font-size:11px;padding:3px 10px;}
@@ -1594,7 +1599,7 @@
       <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
     </div>
   </div>
-  <button id="player-btn" aria-label="Play/Pause musik">▶</button>
+  <button id="player-btn" type="button" aria-label="Play/Pause musik">▶</button>
 </div>
 
 <!-- ══ LOCK SCREEN ══════════════════════════════════════════ -->
@@ -1677,20 +1682,20 @@
     </div>
     <p id="pin-error-msg" role="alert" aria-live="assertive"></p>
     <div id="pin-pad" role="group" aria-label="Papan PIN angka">
-      <button class="pin-key" data-key="1" aria-label="1">1<span class="pin-key-sub"></span></button>
-      <button class="pin-key" data-key="2" aria-label="2">2<span class="pin-key-sub">ABC</span></button>
-      <button class="pin-key" data-key="3" aria-label="3">3<span class="pin-key-sub">DEF</span></button>
-      <button class="pin-key" data-key="4" aria-label="4">4<span class="pin-key-sub">GHI</span></button>
-      <button class="pin-key" data-key="5" aria-label="5">5<span class="pin-key-sub">JKL</span></button>
-      <button class="pin-key" data-key="6" aria-label="6">6<span class="pin-key-sub">MNO</span></button>
-      <button class="pin-key" data-key="7" aria-label="7">7<span class="pin-key-sub">PQRS</span></button>
-      <button class="pin-key" data-key="8" aria-label="8">8<span class="pin-key-sub">TUV</span></button>
-      <button class="pin-key" data-key="9" aria-label="9">9<span class="pin-key-sub">WXYZ</span></button>
-      <button class="pin-key key-clear" id="pin-clear" aria-label="Hapus semua">C</button>
-      <button class="pin-key" data-key="0" aria-label="0">0<span class="pin-key-sub">+</span></button>
-      <button class="pin-key key-del" id="pin-del" aria-label="Hapus satu digit">⌫</button>
+      <button type="button" class="pin-key" data-key="1" aria-label="1">1<span class="pin-key-sub"></span></button>
+      <button type="button" class="pin-key" data-key="2" aria-label="2">2<span class="pin-key-sub">ABC</span></button>
+      <button type="button" class="pin-key" data-key="3" aria-label="3">3<span class="pin-key-sub">DEF</span></button>
+      <button type="button" class="pin-key" data-key="4" aria-label="4">4<span class="pin-key-sub">GHI</span></button>
+      <button type="button" class="pin-key" data-key="5" aria-label="5">5<span class="pin-key-sub">JKL</span></button>
+      <button type="button" class="pin-key" data-key="6" aria-label="6">6<span class="pin-key-sub">MNO</span></button>
+      <button type="button" class="pin-key" data-key="7" aria-label="7">7<span class="pin-key-sub">PQRS</span></button>
+      <button type="button" class="pin-key" data-key="8" aria-label="8">8<span class="pin-key-sub">TUV</span></button>
+      <button type="button" class="pin-key" data-key="9" aria-label="9">9<span class="pin-key-sub">WXYZ</span></button>
+      <button type="button" class="pin-key key-clear" id="pin-clear" aria-label="Hapus semua">C</button>
+      <button type="button" class="pin-key" data-key="0" aria-label="0">0<span class="pin-key-sub">+</span></button>
+      <button type="button" class="pin-key key-del" id="pin-del" aria-label="Hapus satu digit">⌫</button>
     </div>
-    <button id="ls-clue-btn" aria-label="Tampilkan petunjuk PIN">Lupa PIN-nya? 🙈</button>
+    <button id="ls-clue-btn" type="button" aria-label="Tampilkan petunjuk PIN">Lupa PIN-nya? 🙈</button>
   </div>
 </section>
 
@@ -1700,7 +1705,7 @@
     <span class="clue-title">🎀 Petunjuk Rahasia 🎀</span>
     Clue: Tanggal lahir cewek paling cantik &amp; gemes sedunia
     <br><strong style="color:var(--color-strawberry-dark)">(DDMMYY) 🎂🎀</strong>
-    <br><button id="clue-close" aria-label="Tutup petunjuk">Oke, makasih~ 💕</button>
+    <br><button id="clue-close" type="button" aria-label="Tutup petunjuk">Oke, makasih~ 💕</button>
   </div>
 </div>
 
@@ -1916,12 +1921,12 @@
       </p>
 
       <!-- Blow button -->
-      <button id="blow-btn" aria-label="Tiup lilin ulang tahun">
+      <button id="blow-btn" type="button" aria-label="Tiup lilin ulang tahun">
         🕯️ Tiup Lilin &amp; Make a Wish! ✨
       </button>
 
       <!-- Relight button (hidden until blown) -->
-      <button id="relight-btn" aria-label="Nyalakan lilin lagi">
+      <button id="relight-btn" type="button" aria-label="Nyalakan lilin lagi">
         🕯️ Nyalakan lilin lagi~
       </button>
 
@@ -1979,54 +1984,6 @@
     <!-- Polaroid cards injected by JS into this grid -->
     <div id="polaroid-grid" role="list" aria-label="Grid foto polaroid"></div>
   </section>
-
-  <!-- ═══ LIGHTBOX MODAL ════════════════════════════════ -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto Selma" aria-hidden="true">
-    <!-- Backdrop -->
-    <div id="lb-backdrop"></div>
-
-    <!-- Panel -->
-    <div id="lb-panel">
-      <!-- Close -->
-      <button id="lb-close" aria-label="Tutup foto">✕</button>
-
-      <!-- Big Polaroid photo -->
-      <div id="lb-photo-wrap">
-        <div class="lb-img-frame">
-          <img id="lb-img" src="" alt="" draggable="false"/>
-          <div id="lb-img-placeholder" aria-hidden="true">
-            <span style="font-size:40px;">🌸</span>
-            <span style="font-family:var(--font-handwrite);font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.4;"></span>
-          </div>
-        </div>
-        <!-- Washi tape decoration on lightbox too -->
-        <div id="lb-washi" style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:60px;height:22px;border-radius:3px;opacity:.7;z-index:2;"></div>
-        <div id="lb-photo-caption">
-          <div id="lb-photo-title"></div>
-          <div id="lb-photo-tag"></div>
-        </div>
-      </div>
-
-      <!-- Secret note card -->
-      <div id="lb-secret" aria-label="Catatan rahasia">
-        <span id="lb-secret-label">✦ Catatan Rahasiaku ✦</span>
-        <p id="lb-secret-text"></p>
-      </div>
-
-      <!-- Navigation -->
-      <div id="lb-nav">
-        <button class="lb-nav-btn" id="lb-prev" aria-label="Foto sebelumnya">‹</button>
-        <span id="lb-counter">1 / 5</span>
-        <button class="lb-nav-btn" id="lb-next" aria-label="Foto selanjutnya">›</button>
-      </div>
-
-      <!-- Tap Love button -->
-      <button id="lb-love-btn" aria-label="Tap love untuk foto ini">
-        💖 Tap Love
-        <span id="lb-love-count">0</span>
-      </button>
-    </div>
-  </div>
 
   <!-- ═══════════════════════════════════════════════════════
        § LOVE LETTER SECTION — 3D Interactive Envelope
@@ -2160,6 +2117,41 @@
     </button>
   </footer>
 </main>
+
+<!-- ═══ LIGHTBOX MODAL (root stacking context above main & clue) ═══ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto Selma" aria-hidden="true">
+  <div id="lb-backdrop"></div>
+  <div id="lb-panel">
+    <button id="lb-close" type="button" aria-label="Tutup foto">✕</button>
+    <div id="lb-photo-wrap">
+      <div class="lb-img-frame">
+        <img id="lb-img" src="" alt="" draggable="false"/>
+        <div id="lb-img-placeholder" aria-hidden="true">
+          <span style="font-size:40px;">🌸</span>
+          <span style="font-family:var(--font-handwrite);font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.4;"></span>
+        </div>
+      </div>
+      <div id="lb-washi" style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:60px;height:22px;border-radius:3px;opacity:.7;z-index:2;"></div>
+      <div id="lb-photo-caption">
+        <div id="lb-photo-title"></div>
+        <div id="lb-photo-tag"></div>
+      </div>
+    </div>
+    <div id="lb-secret" aria-label="Catatan rahasia">
+      <span id="lb-secret-label">✦ Catatan Rahasiaku ✦</span>
+      <p id="lb-secret-text"></p>
+    </div>
+    <div id="lb-nav">
+      <button type="button" class="lb-nav-btn" id="lb-prev" aria-label="Foto sebelumnya">‹</button>
+      <span id="lb-counter">1 / 5</span>
+      <button type="button" class="lb-nav-btn" id="lb-next" aria-label="Foto selanjutnya">›</button>
+    </div>
+    <button id="lb-love-btn" type="button" aria-label="Tap love untuk foto ini">
+      💖 Tap Love
+      <span id="lb-love-count">0</span>
+    </button>
+  </div>
+</div>
 
 <audio id="bg-audio" loop preload="metadata"></audio>
 
